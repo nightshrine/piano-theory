@@ -1,3 +1,4 @@
+'use strict';
 /* ================= ピアノロール描画 ================= */
 function drawRoll(notes,o){
   const beats=o.beats||4, len=o.len; let lo=127,hi=0;

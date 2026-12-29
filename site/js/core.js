@@ -108,7 +108,8 @@ function progSegs(str,key,o){
   o=o||{}; const beats=o.beats||4; const segs=[]; let t=0, last=null;
   for(const bar of String(str||'').trim().split(/\s+/)){ if(!bar||bar==='|') continue;
     const parts=bar.split(','); const len=beats/parts.length;
-    for(const p of parts){ const ch=p==='%'?last:parseChord(p,key,o.mode); if(ch){ segs.push({ch,t,len}); last=ch; } t+=len; } }
+    parts.forEach((p,i)=>{ if(p==='%'&&i&&segs.length){ segs[segs.length-1].len+=len; t+=len; return; }   /* 小節の中の % は、前のコードを伸ばす */
+      const ch=p==='%'?last:parseChord(p,key,o.mode); if(ch){ segs.push({ch,t,len}); last=ch; } t+=len; }); }
   return {segs,len:t};
 }
 /* 右手の押さえ方: 前のコードから一番動きが少ない転回形を選ぶ */
@@ -129,7 +130,7 @@ function voice(ch,prev,o){
     else c=Math.abs(av-ctr);
     if(c<bc){ bc=c; best=v; }
   }
-  let bass=36+ch.bass.pc; if(bass<41) bass+=12;
+  let bass=36+ch.bass.pc; if(bass<41&&!o.low) bass+=12;
   return {bass,rh:best,ch};
 }
 function lhTones(vo){
@@ -196,7 +197,7 @@ const PAT={
 function buildAcc(segs,patId,o){
   o=o||{}; const P=PAT[patId]||PAT.two; const ev=[]; let prev=o.prev||null;
   segs.forEach((sg,ci)=>{
-    const vo=voice(sg.ch,prev,{lo:o.mel?50:55,ctr:o.mel?57:64,rootpos:o.rootpos}); prev=vo.rh; sg.vo=vo;
+    const vo=voice(sg.ch,prev,{lo:o.lo!=null?o.lo:o.mel?50:55,ctr:o.ctr!=null?o.ctr:o.mel?57:64,rootpos:o.rootpos,low:o.low}); prev=vo.rh; sg.vo=vo;
     let t=0, guard=0;
     while(t<sg.len-1e-6&&guard++<16){
       const rest=sg.len-t, full=rest>=P.beats-1e-6;
@@ -216,129 +217,6 @@ function buildDrums(len,beats){
     for(let i=0;i<beats*2;i++) ev.push({t:b+i*.5,d:.1,k:'h',v:i%2?.25:.4});
   }
   return ev.filter(e=>e.t<len);
-}
-
-/* ================= 音 ================= */
-const AU={ctx:null,bus:null,out:null,vol:store.get('vol',0.8)};
-function actx(){
-  if(!AU.ctx){
-    const C=window.AudioContext||window.webkitAudioContext; const c=AU.ctx=new C();
-    AU.out=c.createGain(); AU.out.gain.value=AU.vol;
-    const comp=c.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=5; comp.attack.value=.004; comp.release.value=.2;
-    AU.out.connect(comp); comp.connect(c.destination);
-    const mk=amps=>{ const re=new Float32Array(amps.length+1), im=new Float32Array(amps.length+1); amps.forEach((a,i)=>{ im[i+1]=a; }); return c.createPeriodicWave(re,im); };
-    AU.wLow=mk([1,.78,.58,.4,.28,.2,.14,.1,.07,.05,.03,.02]); AU.wMid=mk([1,.52,.3,.16,.09,.05,.03]); AU.wHi=mk([1,.32,.11,.04]);
-    const nb=c.createBuffer(1,Math.floor(c.sampleRate*.3),c.sampleRate), ch=nb.getChannelData(0); for(let i=0;i<ch.length;i++) ch[i]=Math.random()*2-1; AU.noise=nb;
-    newBus();
-  }
-  if(AU.ctx.state==='suspended') AU.ctx.resume();
-  return AU.ctx;
-}
-function newBus(){
-  const c=AU.ctx, old=AU.bus; AU.bus=c.createGain(); AU.bus.connect(AU.out);
-  if(old){ old.gain.setTargetAtTime(0,c.currentTime,.012); setTimeout(()=>{ try{ old.disconnect(); }catch(e){} },400); }
-}
-function tone(m,t,dur,vel){
-  const c=AU.ctx; vel=vel==null?.7:vel; const f=440*Math.pow(2,(m-69)/12);
-  const o=c.createOscillator(), g=c.createGain(), lp=c.createBiquadFilter();
-  o.setPeriodicWave(m<54?AU.wLow:m<77?AU.wMid:AU.wHi); o.frequency.value=f;
-  const peak=vel*.24*(m<54?1.3:m>84?.8:1), tau=clamp(1.7-(m-40)*.024,.28,1.9);
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(peak,t+.006); g.gain.setTargetAtTime(0,t+.006,tau); g.gain.setTargetAtTime(0,t+dur,.07);
-  lp.type='lowpass'; lp.Q.value=.4; lp.frequency.setValueAtTime(Math.min(12000,f*7+1500*vel+500),t); lp.frequency.setTargetAtTime(f*2.3+350,t+.01,.32);
-  o.connect(lp); lp.connect(g); g.connect(AU.bus); o.start(t); o.stop(t+dur+.55);
-}
-function drum(k,t,vel){
-  const c=AU.ctx; vel=vel==null?1:vel; const g=c.createGain(); g.connect(AU.bus);
-  if(k==='k'){ const o=c.createOscillator(); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(46,t+.11);
-    g.gain.setValueAtTime(.55*vel,t); g.gain.exponentialRampToValueAtTime(.001,t+.17); o.connect(g); o.start(t); o.stop(t+.2); return; }
-  if(k==='c'||k==='C'){ const o=c.createOscillator(); o.frequency.value=k==='C'?1900:1300; g.gain.setValueAtTime(.28*vel,t); g.gain.exponentialRampToValueAtTime(.001,t+.05); o.connect(g); o.start(t); o.stop(t+.06); return; }
-  const s=c.createBufferSource(); s.buffer=AU.noise; const f=c.createBiquadFilter();
-  if(k==='h'){ f.type='highpass'; f.frequency.value=7500; g.gain.setValueAtTime(.16*vel,t); g.gain.exponentialRampToValueAtTime(.001,t+.045); }
-  else { f.type='bandpass'; f.frequency.value=1900; f.Q.value=.7; g.gain.setValueAtTime(.34*vel,t); g.gain.exponentialRampToValueAtTime(.001,t+.13); }
-  s.connect(f); f.connect(g); s.start(t); s.stop(t+.2);
-}
-function hit(m,dur,vel){ const c=actx(); tone(m,c.currentTime+.004,dur||1.3,vel==null?.8:vel); }
-function hitChord(ch,o){
-  const c=actx(), t=c.currentTime+.01; const vo=voice(ch,null,o||{rootpos:true});
-  tone(vo.bass,t,1.8,.7); vo.rh.forEach(m=>tone(m,t,1.8,.62)); return vo;
-}
-
-/* ================= 再生の進行役（同時に鳴らすのは 1 つだけ） ================= */
-/* 再生速度: 手本ごとのテンポに掛ける倍率。再生中に変えても、その場から速さが変わる */
-const RATES=[.75,1,1.25,1.5,2];
-const TR={cur:null,rate:RATES.includes(+store.get('rate',1))?+store.get('rate',1):1};
-function setRate(r){
-  r=RATES.includes(+r)?+r:1; const s=TR.cur;
-  if(s&&AU.ctx&&s._spb){ const now=AU.ctx.currentTime, b=(now-s._t0)/s._spb; s._spb=60/(s.bpm*r); s._t0=now-b*s._spb; }
-  TR.rate=r; store.set('rate',r); $$('.ratesel').forEach(x=>{ x.value=String(r); });
-}
-function stopAll(cut){
-  const s=TR.cur; TR.cur=null;
-  if(s){ clearInterval(s._iv); cancelAnimationFrame(s._raf);
-    if(s.onNote) for(const v of s._vis) if(v.st===1) s.onNote(v.e,false);
-    if(s.btn) s.btn.classList.remove('on');
-    if(s.onStop) s.onStop(); }
-  if(cut!==false&&AU.ctx) newBus();
-}
-function playSeq(seq){
-  stopAll(); const c=actx(); seq._spb=60/(seq.bpm*TR.rate);
-  const evs=seq.ev.slice().sort((a,b)=>a.t-b.t); seq._t0=c.currentTime+.1; let idx=0,lp=0;
-  const vis=seq._vis=[]; TR.cur=seq; if(seq.btn) seq.btn.classList.add('on');
-  const sched=()=>{
-    if(TR.cur!==seq) return; const hz=c.currentTime+.22, spb=seq._spb, t0=seq._t0; let guard=0;
-    while(guard++<800){
-      if(idx>=evs.length){ if(seq.loop&&evs.length){ idx=0; lp++; } else break; }
-      const e=evs[idx], tt=t0+(lp*seq.len+e.t)*spb; if(tt>hz) break;
-      if(e.k) drum(e.k,tt,e.v); else { tone(e.m,tt,Math.max(.06,e.d*spb*(seq.leg||1)),e.v==null?.7:e.v); vis.push({e,on:tt,off:tt+e.d*spb,st:0}); }
-      idx++;
-    }
-    if(!seq.loop&&c.currentTime>t0+seq.len*spb+(seq.tail==null?.35:seq.tail)) stopAll(false);
-  };
-  const frame=()=>{
-    if(TR.cur!==seq) return; const now=c.currentTime, spb=seq._spb, t0=seq._t0;
-    if(seq.onNote){
-      for(let i=vis.length-1;i>=0;i--){ const v=vis[i]; if(v.st===1&&now>=v.off-.03){ seq.onNote(v.e,false); vis.splice(i,1); } }
-      for(const v of vis){ if(v.st===0&&now>=v.on){ v.st=1; seq.onNote(v.e,true); } }
-    } else vis.length=0;
-    if(seq.onPos){ const b=(now-t0)/spb; if(b>=0) seq.onPos(seq.loop?b%seq.len:Math.min(b,seq.len),b); }
-    seq._raf=requestAnimationFrame(frame);
-  };
-  sched(); seq._iv=setInterval(sched,40); seq._raf=requestAnimationFrame(frame);
-  return seq;
-}
-function togglePlay(btn,mk){
-  if(TR.cur&&TR.cur.btn===btn){ stopAll(); return null; }
-  const s=mk(); if(!s) return null; s.btn=btn; return playSeq(s);
-}
-function cadenceEv(key,mode){
-  const {segs,len}=progSegs(mode==='minor'?'Im IVm V7 Im':'I IV V I',key,{beats:1.4,mode});
-  const ev=buildAcc(segs,'whole'); ev.forEach(e=>{ e.v*=.8; e.cad=1; }); return {ev,len:len+.8,segs};
-}
-
-/* ================= 鍵盤（見るための図。押しても鳴らない） ================= */
-function makeKB(o){
-  o=o||{}; let lo=o.lo==null?48:o.lo, hi=o.hi==null?84:o.hi; if(isBlack(lo)) lo--; if(isBlack(hi)) hi++;
-  const WW=24,WH=104,BW=14,BH=64; const whites=[]; for(let m=lo;m<=hi;m++) if(!isBlack(m)) whites.push(m);
-  const Wd=whites.length*WW;
-  const svg=sv('svg',{class:'kb',viewBox:'0 0 '+Wd+' '+(WH+15),role:'img','aria-label':'鍵盤'});
-  svg.style.minWidth=(whites.length*(o.minw||15))+'px'; svg.style.maxWidth=(whites.length*(o.maxw||32))+'px';
-  const keys={}, gW=sv('g'), gB=sv('g'), gO=sv('g'), gL=sv('g');
-  whites.forEach((m,i)=>{ const r=sv('rect',{x:i*WW+.5,y:.5,width:WW-1,height:WH,rx:3,class:'wk'}); r.dataset.m=m; gW.append(r); keys[m]={r,x:i*WW+WW/2,b:false,n:0};
-    if(mod(m,12)===0) gO.append(sv('text',{x:i*WW+WW/2,y:WH+11,class:'ko',text:'C'+(m/12-1)})); });
-  for(let m=lo;m<=hi;m++) if(isBlack(m)){ const wi=whites.indexOf(m-1); const x=(wi+1)*WW-BW/2; const r=sv('rect',{x,y:.5,width:BW,height:BH,rx:2,class:'bk'}); r.dataset.m=m; gB.append(r); keys[m]={r,x:x+BW/2,b:true,n:0}; }
-  svg.append(gW,gB,gO,gL);
-  let marked=[];
-  const api={lo,hi,keys,svg,
-    set(list){ api.clear(); for(const it of list){ const k=keys[it.m]; if(!k) continue;
-        if(it.c){ k.r.classList.add('m-'+it.c); marked.push([k.r,'m-'+it.c]); }
-        if(it.l!=null&&it.l!==''){ const fn=it.c&&'tsdx'.includes(it.c); gL.append(sv('text',{x:k.x,y:k.b?BH-7:WH-9,class:'kl'+(k.b?' b':'')+(fn?' on':it.c==='sc'?' onsc':it.c==='mel'?' onm':''),text:it.l})); } } },
-    clear(){ marked.forEach(([r,c])=>r.classList.remove(c)); marked=[]; gL.replaceChildren(); },
-    press(m){ const k=keys[m]; if(k){ k.n++; k.r.classList.add('hot'); } },
-    release(m){ const k=keys[m]; if(k){ k.n=Math.max(0,k.n-1); if(!k.n) k.r.classList.remove('hot'); } },
-    flash(m,ms){ api.press(m); setTimeout(()=>api.release(m),ms||260); }
-  };
-  api.el=h('div',{class:'kbwrap'}); api.el.append(svg);
-  return api;
 }
 
 /* ================= キーの切り替えと部品の登録 ================= */
