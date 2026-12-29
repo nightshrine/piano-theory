@@ -85,6 +85,7 @@ function settings(){ sheet('設定',(s,close)=>{
 (function boot(){
   setRate(TR.rate); const k=+store.get('key',0); if(KEYS[k]) KEY=KEYS[k];
   route(); document.documentElement.classList.add('ready');
+  document.documentElement.classList.toggle('kp',!!KP);
   /* 2 回目からは通信がなくても開けるように、最初の 1 回だけ、使うファイルを控えに入れる */
   if('serviceWorker' in navigator&&window.isSecureContext){ const first=!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(()=>{});
     if(first) navigator.serviceWorker.addEventListener('controllerchange',()=>{ performance.getEntriesByType('resource').map(r=>r.name).filter(u=>u.startsWith(location.origin)||/^https:\/\/fonts\./.test(u)).concat('./','theory.html','manifest.webmanifest').forEach(u=>{ fetch(u,{mode:/fonts\./.test(u)?'cors':'same-origin'}).catch(()=>{}); }); },{once:true}); }

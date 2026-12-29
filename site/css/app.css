@@ -15,7 +15,9 @@
 [hidden]{display:none !important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.75 var(--font);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;font-feature-settings:"palt" 1;line-break:strict;overflow-wrap:anywhere}
+.ph{display:inline-block}
 h1,h2,h3,.b,.qb,.fcap,.pk,.lrow b,.er-m,.srow b,.lead2,.lp,.st-t,.about b{word-break:auto-phrase}
+.kp :is(h1,h2,h3,.b,.qb,.fcap,.lead2,.lp,.st-t,.about b){word-break:keep-all}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 a{color:inherit}
@@ -200,6 +202,8 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 @container (max-height:135px){.cnotes{display:none}.side .nx{margin-top:3px}}
 @media (max-height:720px) and (orientation:portrait){.lane .cnt,.lane>span:last-of-type{display:none}.in-lesson .field{min-height:98px}.go{height:52px}.ctl2{padding-top:7px}.deck{padding-top:7px}.k-stage~.lfoot,.k-notes~.lfoot{padding-top:6px}.k-stage~.lfoot .b,.k-notes~.lfoot .b{min-height:46px}.in-lesson .strip{padding-bottom:5px}.in-lesson .st{height:32px}}
 .lcard:has(.playing)>.lp{display:none}
+/* 幅 368px 未満では、テンポの欄が再生ボタンに重なるので詰める */
+@media (max-width:367px){.ctl2{grid-template-columns:1fr 60px 1fr;gap:6px}.go{width:60px}.bpm{gap:1px}.rnd{width:36px}.bv{width:38px}.bv b{font-size:14px}.modeb{font-size:12px}}
 @media (max-height:600px){.efield{min-height:112px}.eq{font-size:72px}.nk{min-height:68px}.esay{margin:8px 0 4px;min-height:48px}.etools{margin-bottom:8px}.efoot{margin-top:8px}.l-h{min-height:42px}.k-stage .lcard>h2,.k-notes .lcard>h2{font-size:18px;margin-top:0}.k-stage .lcard>.lp,.k-notes .lcard>.lp{font-size:13.5px;line-height:1.5;margin-bottom:5px}.lcard:has(.playing)>h2{display:none}.in-lesson .field{min-height:86px}}
 @media (min-width:700px){.kbs{flex-direction:row-reverse}.hand{flex:1}.jam .hand.r{flex:2}}
 /* 横向き: 上に番号と操作、下いっぱいに左手と右手の鍵盤 */

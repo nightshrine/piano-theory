@@ -18,8 +18,8 @@ function weekDots(){ const log=store.get('days',{}), out=[]; const d=new Date();
 function coverField(onStart){
   const segs=progSegs('IV V IIIm VIm',KEYS[0]).segs, f=h('div',{class:'cover'}), num=h('div',{class:'num',text:'4'}), nm=h('span',{class:'cv-n',text:'F'}); let last=0;
   const set=i=>{ last=i; f.style.setProperty('--c','var(--d'+segs[i].ch.d+')'); num.textContent=segs[i].ch.d; nm.textContent=segs[i].ch.name; num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop'); }; f.style.setProperty('--c','var(--d4)');
-  const b=btn('鳴らす','ink',null,'play'); b.addEventListener('click',()=>togglePlay(b,()=>({ev:buildAcc(segs,'eight',{lo:60,ctr:67,low:true}).concat(buildDrums(16)),len:16,bpm:120,loop:true,fixed:true,onPos:x=>{ const i=Math.min(3,Math.floor(x/4)); if(i!==last) set(i); }})));
-  f.append(h('div',{class:'cv-t'},h('h1',null,'好きな曲を、',h('br'),'聞いて、弾く。'),h('p',{text:'J ポップもアニソンもボカロも、伴奏は番号の並びです。番号が聞こえれば、弾けます。'})),h('div',{class:'cv-b'},num,h('div',null,nm,b)));
+  const b=btn('鳴らす','ink',null,'play'); b.addEventListener('click',()=>togglePlay(b,()=>({ev:buildAcc(segs,'eight',{lo:60,ctr:67,low:true}).concat(buildDrums(16)),len:16,bpm:120,loop:true,fixed:true,onPos:x=>{ const i=Math.min(3,Math.floor(x/4)); if(i!==last) set(i); if(b.lastChild.textContent!=='止める') b.lastChild.textContent='止める'; },onStop:()=>{ b.lastChild.textContent='鳴らす'; }})));
+  f.append(h('div',{class:'cv-t'},h('h1',null,'好きな曲を、',h('br'),'聞いて、弾く。'),h('p',null,['J ポップもアニソンもボカロも、','伴奏は番号の並びです。','番号が聞こえれば、弾けます。'].map(t=>h('span',{class:'ph',text:t})))),h('div',{class:'cv-b'},num,h('div',null,nm,b)));
   return f;
 }
 function viewRoad(host,app){

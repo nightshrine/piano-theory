@@ -19,7 +19,11 @@ const DEG_NAME=['','ド','レ','ミ','ファ','ソ','ラ','シ'];
 function chipHTML(acc,n,suf){ return '<b class="dg d'+n+(acc||suf==='7x'?' alt':'')+'">'+(acc?'<sup class="pre">'+acc+'</sup>':'')+n+(suf?'<sup>'+suf+'</sup>':'')+'</b>'; }
 /* 「3 拍目」のような、数字と助数詞の間では行を変えない */
 const nb=s=>String(s).replace(/(\d) (?=[ぁ-んァ-ヶ一-龠])/g,'$1\u00a0');
-function rich(s){ return nb(s).replace(/\[(♭|♯)?([1-7])(?::([^\]]+))?\]/g,(_,a,n,x)=>chipHTML(a||'',n,x||'')); }
+/* Safari には文節で折り返す機能（word-break:auto-phrase）がないので、折り返してよい所にだけ幅 0 の空白を入れる。見た目は css の .kp */
+let KP=!(window.CSS&&CSS.supports('word-break','auto-phrase'))&&window.Intl&&Intl.Segmenter?new Intl.Segmenter('ja',{granularity:'word'}):null;
+function phrase(s){ if(!KP) return s;
+  return s.split(/(<[^>]*>|\[[^\]]*\]|&[a-z]+;)/).map((t,i)=>{ if(i%2||!t) return t; let out='', a=''; for(const {segment:b} of KP.segment(t)){ const cut=/[ぁ-ん]$/.test(a)&&!/^[おご]$/.test(a)&&(/^[ァ-ヶ一-龠々A-Za-z0-9「（『]/.test(b)||(/^(を|は|が|に|で|と|も|の|へ|から|まで)$/.test(a)&&/^[ぁ-ん]{3,}$/.test(b))); out+=(cut?'\u200b':'')+b; a=b; } return out; }).join(''); }
+function rich(s){ return phrase(nb(s)).replace(/\[(♭|♯)?([1-7])(?::([^\]]+))?\]/g,(_,a,n,x)=>chipHTML(a||'',n,x||'')); }
 const NATQ={1:['','M7'],2:['m','m7'],3:['m','m7'],4:['','M7'],5:['','7'],6:['m','m7'],7:['dim','m7b5']};
 /* コードを「番号＋印」にする。基本どおりの三和音なら番号だけ */
 function numOf(ch){ const a=ch.acc<0?'♭':ch.acc>0?'♯':'', nat=!a&&NATQ[ch.d][0]===ch.q; let suf=nat?'':(QSHOW[ch.q]!=null?QSHOW[ch.q]:ch.q);
