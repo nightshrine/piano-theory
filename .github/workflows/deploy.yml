@@ -21,6 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 曲とレッスンのデータを検査
+        run: node tools/check.mjs
+      # 直した版がすぐ届くように、読み込むファイルの版番号をコミットの番号にする
+      - name: 版番号を入れる
+        run: sed -i "s/__V__/${GITHUB_SHA::8}/g" site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

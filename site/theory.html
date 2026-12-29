@@ -1,0 +1,1486 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>しくみ（本文。index.html から読み込む）</title>
+<!-- 章の本文。1 章 = 1 つの section。data-w は動く図の名前（figures.js / figures2.js）、data-k は「いまのキー」に合わせて変わる文字 -->
+<section class="view" id="c01" hidden>
+<p class="lead">ピアノには 88 個の鍵盤がありますが、音の種類は 12 個だけです。その 12 個が高さを変えて繰り返されています。まずこの「12 個の並び」を覚えます。</p>
+<ul class="can"><li>鍵盤のどこが何の音か、黒鍵の並びから見つけられる</li><li>音を英語名（C D E F G A B）で呼べる</li><li>半音と全音を鍵盤の上で数えられる</li><li>♯（シャープ）と ♭（フラット）の意味が分かる</li></ul>
+
+<h2>鍵盤の規則：黒鍵は「2 つ・3 つ」の繰り返し</h2>
+<p>鍵盤を見ると、黒鍵が 2 つ並んだ所と 3 つ並んだ所が交互に現れます。この模様が場所の目印です。<strong>2 つ並んだ黒鍵のすぐ左の白鍵が「ド」</strong>です。ドから右へ白鍵を順に弾くと、ド・レ・ミ・ファ・ソ・ラ・シ、そしてまたドに戻ります。</p>
+<div data-w="notes" data-title="鍵盤と音の名前"></div>
+<p>白鍵 7 個と黒鍵 5 個で、合わせて 12 個。この 12 個のかたまりが、左（低い）から右（高い）へ何度も繰り返されています。</p>
+
+<h2>音の名前：コードの話は英語名でします</h2>
+<p>音の名前には 2 通りの呼び方があります。日本でよく使う「ドレミ」はイタリア語、楽譜やコード名で使う「C D E」は英語です。この教材では、鍵盤の特定の音を指すときは<strong>英語名</strong>を使います。コードの名前（C、Am、G7 など）がすべて英語名で書かれるからです。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>ドレミ（イタリア語）</th><td>ド</td><td>レ</td><td>ミ</td><td>ファ</td><td>ソ</td><td>ラ</td><td>シ</td></tr></thead>
+<tbody><tr><th>英語名</th><td class="m">C</td><td class="m">D</td><td class="m">E</td><td class="m">F</td><td class="m">G</td><td class="m">A</td><td class="m">B</td></tr></tbody></table></div>
+<p>ラが A です。A から始まらず C から並んでいるように見えるのは歴史的な経緯で、理屈はありません。「ド＝C、ラ＝A」の 2 つを覚えて、そこから数えれば足ります。</p>
+
+<h2>オクターブ：12 個先は「同じ名前の音」</h2>
+<p>ある音から数えて 12 個右の鍵盤は、同じ名前の音です。この距離を<strong>オクターブ</strong>と呼びます。物理的には、1 オクターブ上の音は振動の速さ（周波数）がちょうど 2 倍になっていて、人の耳には「高さは違うが同じ種類の音」に聞こえます。</p>
+<p>同じ名前の音を区別するために、名前の後ろに数字を付けます。ピアノの真ん中あたりにあるドが <span class="m">C4</span>（「真ん中のド」）で、その 1 オクターブ上が <span class="m">C5</span>、下が <span class="m">C3</span> です。上の図で目印を「全部の C」にすると、C の場所がすべて分かります。「全部の C（ド）を低い方から」で音も確かめてください。</p>
+
+<h2>半音と全音：距離の最小単位</h2>
+<p>鍵盤の上で、<strong>白鍵も黒鍵も区別せずに、すぐ隣の鍵盤までの距離</strong>を<strong>半音</strong>と呼びます。半音 2 つ分の距離が<strong>全音</strong>です。この先、音と音の距離はすべて「半音いくつ分か」で測ります。</p>
+<div data-w="kbdemo" data-title="半音と全音を聞き比べる" data-lo="60" data-hi="72" data-cap="ボタンを押すと、2 つの音が順に鳴ります。">
+<button data-seq="C4 C#4" data-cap="C → C♯：白鍵からすぐ右の黒鍵へ。<b>半音</b>です。">半音：C → C♯</button>
+<button data-seq="C4 D4" data-cap="C → D：間に黒鍵（C♯）を 1 つはさむので、半音 2 つ分＝<b>全音</b>です。">全音：C → D</button>
+<button data-seq="E4 F4" data-cap="E → F：白鍵どうしですが、間に黒鍵がありません。だから<b>半音</b>です。">半音：E → F</button>
+<button data-seq="E4 F#4" data-cap="E → F♯：E の半音上が F、その半音上が F♯。<b>全音</b>です。">全音：E → F♯</button>
+<button data-seq="B4 C5" data-cap="B → C：ここも間に黒鍵がないので<b>半音</b>です。">半音：B → C</button>
+</div>
+<div class="box warn"><span class="bt">つまずきやすい所</span><p>白鍵どうしが隣り合っていても、いつも全音とは限りません。<strong>E と F の間、B と C の間には黒鍵がない</strong>ので、この 2 か所だけは白鍵どうしで半音です。スケールやコードの形が場所によって変わるのは、すべてこの 2 か所が原因です。</p></div>
+
+<h2>♯ と ♭：黒鍵の呼び方</h2>
+<p>黒鍵には固有の名前がなく、隣の白鍵を基準にして呼びます。</p>
+<ul><li><strong>♯（シャープ）</strong>＝その音より半音高い。C の半音上は C♯。</li><li><strong>♭（フラット）</strong>＝その音より半音低い。D の半音下は D♭。</li></ul>
+<p>C♯ と D♭ は同じ鍵盤です。1 つの鍵盤に 2 つの名前があることを<strong>異名同音</strong>と呼びます。どちらの名前で呼ぶかは、その曲のキーによって決まります（第 4 章で説明します）。今は「黒鍵には名前が 2 つある」とだけ覚えてください。この章の最初の図（鍵盤と音の名前）の「黒鍵を ♯ で / ♭ で」で、表示を切り替えられます。</p>
+<div data-w="fig" data-title="黒鍵には名前が 2 つある" data-cap="濃い色が、名前の基準にした白鍵です。1 枚目と 2 枚目は同じ黒鍵を、別の白鍵から数えています。3 枚目は、半音上が黒鍵にならない例です。">
+<i data-n="C#4" data-c="sc" data-n2="C4" data-c2="t" data-labs="C,C♯" data-t="C の半音上 ＝ C♯" data-lo="60" data-hi="71"></i>
+<i data-n="Db4" data-c="sc" data-n2="D4" data-c2="t" data-labs="D♭,D" data-t="D の半音下 ＝ D♭（同じ鍵盤）" data-lo="60" data-hi="71"></i>
+<i data-n="F4" data-c="sc" data-n2="E4" data-c2="t" data-labs="E,F" data-t="E の半音上は、白鍵の F" data-lo="60" data-hi="71"></i>
+</div>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>音の種類は 12 個。黒鍵が 2 つ並んだ所のすぐ左が C（ド）。</li>
+<li>12 個右は同じ名前の音（1 オクターブ上）。</li>
+<li>隣の鍵盤までが半音、その 2 つ分が全音。E–F と B–C は白鍵どうしで半音。</li>
+<li>♯ は半音上、♭ は半音下。黒鍵は 2 通りの名前を持つ。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>目を閉じて、黒鍵の「2 つ組」を手探りで探し、その左の C を弾く。鍵盤上のすべての C を低い方から順に弾く。</li>
+<li>C から右へ、白鍵も黒鍵も飛ばさずに 12 個弾いて、次の C に着くことを確かめる（半音階）。</li>
+<li>好きな鍵盤を 1 つ選び、英語名を声に出してから弾く。10 回繰り返す。</li>
+<li>F から半音上、全音上、全音下を順に弾く。同じことを B♭ からも行う。</li></ol></div>
+</section>
+
+<section class="view" id="c02" hidden>
+<p class="lead">音楽は「どの高さの音を」と「いつ鳴らすか」の 2 つでできています。この章は後者です。伴奏の型も、メロディの個性も、リズムで決まります。</p>
+<ul class="can"><li>拍・小節・拍子・BPM という言葉の意味が分かる</li><li>4 分・8 分・16 分音符の長さを、数えながら叩ける</li><li>表拍と裏拍、シンコペーションを聞き分けられる</li></ul>
+
+<h2>拍：音楽の中を流れる一定の脈</h2>
+<p>曲を聞きながら手拍子や足踏みをすると、自然に一定の間隔で打てます。この一定の脈を<strong>拍（ビート）</strong>と呼びます。拍の速さは <strong>BPM</strong>（1 分間の拍の数）で表します。BPM 60 なら 1 秒に 1 拍、BPM 120 なら 1 秒に 2 拍です。</p>
+
+<h2>小節と拍子：拍をまとめる単位</h2>
+<p>拍は、いくつかずつのまとまりで感じられます。このまとまりが<strong>小節</strong>です。ポップスのほとんどは「4 拍で 1 小節」で、これを <strong>4/4 拍子（4 分の 4 拍子）</strong>と呼びます。数えるときは「1・2・3・4、1・2・3・4」と繰り返します。</p>
+<p>4 拍の中にも強弱があります。<strong>1 拍目が最も強く、3 拍目が次に強い</strong>（強拍）。2・4 拍目は弱拍です。コードが変わるのはたいてい 1 拍目か 3 拍目で、メロディの大事な音もここに置かれます。この「強拍に大事なものを置く」という原則は、耳コピでも作曲でも繰り返し使います。</p>
+
+<h2>音の長さ：1 拍をどう分けるか</h2>
+<p>1 拍の長さを基準にして、それより長い音・短い音を作ります。名前は「1 小節（全音符）を何等分したか」から来ています。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>名前</th><th class="num">長さ（4/4 のとき）</th><th>1 小節に入る数</th><th>数え方</th></tr></thead><tbody>
+<tr><td>全音符</td><td class="num">4 拍</td><td>1 個</td><td>1 ー ー ー</td></tr>
+<tr><td>2 分音符</td><td class="num">2 拍</td><td>2 個</td><td>1 ー 3 ー</td></tr>
+<tr><td>4 分音符</td><td class="num">1 拍</td><td>4 個</td><td>1・2・3・4</td></tr>
+<tr><td>8 分音符</td><td class="num">0.5 拍</td><td>8 個</td><td>1 と 2 と 3 と 4 と</td></tr>
+<tr><td>16 分音符</td><td class="num">0.25 拍</td><td>16 個</td><td>タカタカ・タカタカ…</td></tr>
+<tr><td>付点 4 分音符</td><td class="num">1.5 拍</td><td>—</td><td>付点は「元の長さの 1.5 倍」</td></tr>
+</tbody></table></div>
+<p>音を出さない時間は<strong>休符</strong>で、音符と同じ長さの種類があります（4 分休符＝1 拍休む）。</p>
+<div data-w="rhythm" data-title="リズムを目で見て、数えて、聞く（1 小節＝16 マス）"></div>
+<p>上の図は 1 小節を 16 個のマスに区切ったものです。太い線が拍の頭で、濃いマスが音を出す瞬間、薄いマスは音が伸びている時間です。再生しながら、下の「1・と・2・と…」を声に出して数えてみてください。</p>
+
+<h2>表と裏、シンコペーション</h2>
+<p>8 分音符で数えた「1 と 2 と 3 と 4 と」のうち、数字の所を<strong>表拍</strong>、「と」の所を<strong>裏拍</strong>と呼びます。表拍だけで弾くとどっしりし、裏拍を強調すると軽く跳ねます。上の図の「裏打ち」で聞き比べられます。</p>
+<p><strong>シンコペーション</strong>は、裏拍で音を出して、そのまま次の表拍をまたいで伸ばすリズムです。本来強いはずの表拍で新しい音が鳴らないので、体が前に引っぱられる感じが出ます。J-POP のメロディや伴奏では非常によく使われ、「食う」とも言います。図の「シンコペーション」「3-3-2」がその例です。</p>
+
+<h2>4 拍子以外</h2>
+<p><strong>3/4 拍子</strong>は 3 拍で 1 小節（ワルツ）。<strong>6/8 拍子</strong>は 8 分音符 6 個で 1 小節で、3 個ずつ 2 つのかたまりで感じます（ゆったり揺れるバラードに多い）。まずは 4/4 で慣れれば十分です。</p>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>拍＝一定の脈。BPM＝1 分間の拍数。4 拍で 1 小節が基本（4/4 拍子）。</li>
+<li>1・3 拍目が強拍。コードの変わり目やメロディの大事な音はここに来る。</li>
+<li>4 分＝1 拍、8 分＝半拍、16 分＝4 分の 1 拍。付点は 1.5 倍。</li>
+<li>裏拍から伸ばして表拍をまたぐのがシンコペーション。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>メトロノーム（スマホのアプリで可）を BPM 70 にして、1 つの鍵盤で 4 分 → 8 分 → 16 分 → 8 分 → 4 分と、1 小節ずつ切り替えて弾く。声で数えながら行う。</li>
+<li>左手で拍の頭（4 分）を弾き続け、右手で「裏」だけを弾く。</li>
+<li>好きな曲を流して、1 拍目で膝を叩きながら「1・2・3・4」と数え続ける。小節の頭がどこかを外さずに 1 曲通す。</li></ol></div>
+</section>
+
+<section class="view" id="c03" hidden>
+<p class="lead">音楽で意味を持つのは、1 つ 1 つの音の高さそのものより、<strong>音と音の距離</strong>です。同じ距離なら、どの高さから始めても同じ響きになります。この距離を音程と呼びます。</p>
+<ul class="can"><li>2 つの音の距離を半音の数で数え、名前で呼べる</li><li>明るさを決める「長 3 度」と「短 3 度」の違いが聞き分けられる</li><li>よく澄む距離と、ぶつかる距離の区別が付く</li></ul>
+
+<h2>半音の数で測り、名前で呼ぶ</h2>
+<p>音程は、2 つの音の間に半音がいくつあるかで決まります。それぞれの距離には名前が付いていて、名前は「○度」という数字と、「長・短・完全」などの種類の組み合わせです。</p>
+<div class="box warn"><span class="bt">「度」の数え方の注意</span><p>「度」は、<strong>出発点の音を 1 と数えます</strong>。C から E は、C(1)・D(2)・E(3) なので「3 度」。距離が 2 つ分なのに 3 度と呼ぶので、最初は 1 つずれて感じます。同じ音どうしは 0 度ではなく「1 度」です。</p></div>
+<div data-w="interval" data-title="音程を測る（下の音と音程を選ぶ）"></div>
+
+<h2>13 種類の音程</h2>
+<p>1 オクターブの中の音程は次の 13 種類です。全部を一度に覚える必要はありません。まず太字の 5 つ（長 2 度・短 3 度・長 3 度・完全 5 度・完全 8 度）を覚えてください。コードとスケールの大半はこの 5 つで説明できます。</p>
+<div data-w="fig" data-title="まず覚える 5 つ（C から）" data-cap="青が下の音、赤が上の音です。間の鍵盤を白鍵も黒鍵も飛ばさずに数えて、半音の数を確かめてください。">
+<i data-n="C4" data-n2="D4" data-labs="C,D" data-t="長 2 度：半音 2" data-lo="60" data-hi="72" data-play data-arp></i>
+<i data-n="C4" data-n2="Eb4" data-labs="C,E♭" data-t="短 3 度：半音 3" data-lo="60" data-hi="72" data-play data-arp></i>
+<i data-n="C4" data-n2="E4" data-labs="C,E" data-t="長 3 度：半音 4" data-lo="60" data-hi="72" data-play data-arp></i>
+<i data-n="C4" data-n2="G4" data-labs="C,G" data-t="完全 5 度：半音 7" data-lo="60" data-hi="72" data-play data-arp></i>
+<i data-n="C4" data-n2="C5" data-labs="C,C" data-t="完全 8 度：半音 12" data-lo="60" data-hi="72" data-play data-arp></i>
+</div>
+<div class="tw"><table class="tbl"><thead><tr><th class="num">半音</th><th>名前</th><th>略号</th><th>響き</th><th>よく出る場面</th><th>聞く（C から）</th></tr></thead><tbody>
+<tr><td class="num">0</td><td>完全 1 度</td><td class="m">P1</td><td>同じ音</td><td>—</td><td><button data-seq="C4 C4 C4:2">鳴らす</button></td></tr>
+<tr><td class="num">1</td><td>短 2 度</td><td class="m">m2</td><td>強くぶつかる</td><td>半音。緊張と解決の原料</td><td><button data-seq="C4 C#4 C4+C#4:2">鳴らす</button></td></tr>
+<tr><td class="num">2</td><td><b>長 2 度</b></td><td class="m">M2</td><td>軽くぶつかる</td><td>全音。メロディが隣へ動く距離</td><td><button data-seq="C4 D4 C4+D4:2">鳴らす</button></td></tr>
+<tr><td class="num">3</td><td><b>短 3 度</b></td><td class="m">m3</td><td>暗い・切ない</td><td>マイナーコードの性格を決める</td><td><button data-seq="C4 Eb4 C4+Eb4:2">鳴らす</button></td></tr>
+<tr><td class="num">4</td><td><b>長 3 度</b></td><td class="m">M3</td><td>明るい</td><td>メジャーコードの性格を決める</td><td><button data-seq="C4 E4 C4+E4:2">鳴らす</button></td></tr>
+<tr><td class="num">5</td><td>完全 4 度</td><td class="m">P4</td><td>澄んでいるが落ち着かない</td><td>コードのルートが動く距離</td><td><button data-seq="C4 F4 C4+F4:2">鳴らす</button></td></tr>
+<tr><td class="num">6</td><td>増 4 度（減 5 度）</td><td class="m">TT</td><td>とても不安定</td><td>「トライトーン」。セブンスコードの緊張の正体</td><td><button data-seq="C4 F#4 C4+F#4:2">鳴らす</button></td></tr>
+<tr><td class="num">7</td><td><b>完全 5 度</b></td><td class="m">P5</td><td>澄んで力強い</td><td>コードの骨格。左手のルート＋5 度</td><td><button data-seq="C4 G4 C4+G4:2">鳴らす</button></td></tr>
+<tr><td class="num">8</td><td>短 6 度</td><td class="m">m6</td><td>切なく広い</td><td>長 3 度をひっくり返した形</td><td><button data-seq="C4 Ab4 C4+Ab4:2">鳴らす</button></td></tr>
+<tr><td class="num">9</td><td>長 6 度</td><td class="m">M6</td><td>明るく広い</td><td>短 3 度をひっくり返した形</td><td><button data-seq="C4 A4 C4+A4:2">鳴らす</button></td></tr>
+<tr><td class="num">10</td><td>短 7 度</td><td class="m">m7</td><td>渋い緊張</td><td>セブンスコードの一番上の音</td><td><button data-seq="C4 Bb4 C4+Bb4:2">鳴らす</button></td></tr>
+<tr><td class="num">11</td><td>長 7 度</td><td class="m">M7</td><td>鋭い緊張</td><td>メジャーセブンスの透明な響き</td><td><button data-seq="C4 B4 C4+B4:2">鳴らす</button></td></tr>
+<tr><td class="num">12</td><td><b>完全 8 度</b></td><td class="m">P8</td><td>同じ名前の音</td><td>オクターブ。左手のベース</td><td><button data-seq="C4 C5 C4+C5:2">鳴らす</button></td></tr>
+</tbody></table></div>
+<p>名前の付き方には規則があります。2・3・6・7 度には「長」と「短」の 2 種類があり、<strong>短は長より半音狭い</strong>。1・4・5・8 度は「完全」と呼び、長短の区別がありません。完全より半音広いものを「増」、半音狭いものを「減」と呼びます。</p>
+
+<h2>協和と不協和：澄む距離と、ぶつかる距離</h2>
+<p>2 つの音を同時に鳴らしたとき、澄んで溶け合う距離を<strong>協和</strong>、濁ってぶつかる距離を<strong>不協和</strong>と呼びます。</p>
+<ul><li><strong>よく澄む</strong>：完全 8 度、完全 5 度、完全 4 度</li><li><strong>柔らかく溶ける</strong>：長・短 3 度、長・短 6 度（コードの中心になる距離）</li><li><strong>ぶつかる</strong>：長・短 2 度、長・短 7 度、トライトーン</li></ul>
+<p>不協和は「悪い音」ではありません。ぶつかった音が澄んだ音へ動くとき、緊張がほどける感じが生まれます。この<strong>緊張と解決</strong>が、コード進行にもメロディにも推進力を与えます。</p>
+
+<h2>耳で確かめる</h2>
+<p>聞き分けは繰り返しで身につきます。最初は 4 種類だけ出題されます。</p>
+<div data-w="eartrain" data-mode="interval" data-title="音程の聞き分け"></div>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>音程＝2 音の距離。半音の数で決まり、「長 3 度」のように名前で呼ぶ。出発点を 1 と数える。</li>
+<li>長 3 度（半音 4）は明るく、短 3 度（半音 3）は暗い。この半音 1 つの差がメジャーとマイナーを分ける。</li>
+<li>完全 5 度（半音 7）はコードの骨格。</li>
+<li>ぶつかる音程が澄む音程へ動くと、緊張がほどける。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>C から、長 3 度（E）・短 3 度（E♭）を交互に、順番に → 同時に弾く。明暗の差を声に出して確かめる。</li>
+<li>好きな鍵盤から「半音 4 つ上」「半音 7 つ上」を数えて弾く。5 か所の違う鍵盤から行う。どこから弾いても同じ響きになることを確かめる。</li>
+<li>知っている曲の出だしの 2 音を弾き、何度かを数える。</li></ol></div>
+</section>
+
+<section class="view" id="c04" hidden>
+<p class="lead">曲は 12 個の音を全部均等に使うわけではありません。ふつうは 7 個を選んで使います。その「選んだ 7 個の並び」がスケール、「どの音を中心にしたスケールで曲ができているか」がキーです。</p>
+<ul class="can"><li>どの音からでもメジャースケールを作れる</li><li>「キー」と「移調」の意味が分かる</li><li>五度圏から、キーごとの ♯・♭ の数が読める</li><li>メジャーとマイナーの関係（平行調）が分かる</li></ul>
+
+<h2>メジャースケール：全・全・半・全・全・全・半</h2>
+<p>C から白鍵だけを順に弾いた「ドレミファソラシド」が、最も基本のスケールである<strong>メジャースケール</strong>です。隣どうしの距離を調べると、次の並びになっています。</p>
+<p class="big">全 – 全 – 半 – 全 – 全 – 全 – 半</p>
+<p>半音になるのは 3 番目と 4 番目の間（E–F）、7 番目と 8 番目の間（B–C）の 2 か所です。第 1 章で見た「黒鍵のない 2 か所」がちょうどここに当たるので、C から始めると白鍵だけで済みます。</p>
+<p>メジャースケールの正体は「ドレミファソラシド」という音の名前ではなく、<strong>この距離の並び方</strong>です。別の音から同じ並び方で弾けば、同じ「ドレミファソラシド」に聞こえます。ただし白鍵だけでは距離が合わなくなるので、黒鍵が必要になります。下の図で始まりの音を変えて確かめてください。</p>
+<div data-w="scale" data-types="major" data-title="どの音からでもメジャースケールを作る"></div>
+
+<h2>キー：曲の「中心の音」と使う 7 音</h2>
+<p>ある曲が「G から始まるメジャースケールの 7 音」でできているとき、その曲は<strong>キー G メジャー</strong>（G メジャーキー、ト長調）だと言います。スケールの 1 番目の音を<strong>主音</strong>と呼び、曲はこの音に戻ると「終わった」と感じます。</p>
+<p>曲全体を、距離の関係を保ったまま別の高さへ平行移動することを<strong>移調</strong>と呼びます。カラオケのキー変更がこれです。距離の並びは同じなので、高さが変わっても同じ曲に聞こえます。</p>
+<div class="box key"><span class="bt">ここからキーが連動します</span><p>画面右上の「キー」は、「しくみ」の章すべてに共通のキーです。ここから先の例はすべて、いま選ばれているキー（<b data-k="name"></b>）で表示・再生されます。</p></div>
+
+<h2>名前の付け方：7 つの文字を 1 回ずつ使う</h2>
+<p>スケールの音に名前を付けるときは、<strong>C D E F G A B の 7 文字を 1 回ずつ使う</strong>という決まりがあります。たとえば F メジャースケールの 4 番目は、鍵盤では A♯ とも B♭ とも呼べますが、A は 3 番目ですでに使っているので <strong>B♭</strong> と呼びます。黒鍵を ♯ と ♭ のどちらで呼ぶかは、こうしてキーが決めます。</p>
+
+<h2>五度圏：12 のキーの地図</h2>
+<p>12 個のキーを「完全 5 度（半音 7 つ）ずつ上へ」という順に円に並べたものが<strong>五度圏</strong>です。時計回りに 1 つ進むたびに ♯ が 1 つ増え、反時計回りに 1 つ進むたびに ♭ が 1 つ増えます。</p>
+<div data-w="fifths" data-title="五度圏（押すとキーが切り替わります）"></div>
+<p>五度圏で<strong>隣り合うキーは、使う 7 音のうち 6 音が共通</strong>です。違いは 1 音だけなので、隣のキーへは自然に移れます（転調。第 11 章）。逆に、円の反対側のキーは共通の音が少なく、遠い関係です。</p>
+<p>キーを覚える順番は、C から両隣へ広げていくのが効率的です：C → G → F → D → B♭ → A → E♭。ポップスの大半はこのあたりのキーで書かれています。</p>
+
+<h2>マイナースケールと平行調</h2>
+<p>メジャースケールの<strong>6 番目の音から</strong>、同じ 7 音を弾き始めると、暗い響きのスケールになります。これが<strong>（ナチュラル）マイナースケール</strong>です。C メジャーの 6 番目は A なので、A から白鍵だけを弾くと A マイナースケールになります。距離の並びは「全・半・全・全・半・全・全」です。</p>
+<div data-w="scale" data-types="major,natmin" data-title="メジャーとマイナーを比べる"></div>
+<p>C メジャーと A マイナーのように、<strong>使う 7 音が同じで、中心の音だけが違う</strong>関係を<strong>平行調</strong>と呼びます。いまのキーなら <b data-k="name"></b> と <b data-k="rel"></b> が平行調です。五度圏の内側の輪が、外側のメジャーキーに対する平行調のマイナーキーです。</p>
+<p>同じ音を使っているのに明るさが違って聞こえるのは、どの音を「帰る場所」に感じるかが違うからです。J-POP では 1 曲の中でメジャーとマイナーを行き来することが多く、この関係は後で何度も使います。マイナーの詳しい話は<a href="#/why/c12">第 12 章</a>で扱います。</p>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>メジャースケール＝「全全半全全全半」という距離の並び。どの音からでも作れる。</li>
+<li>キー＝中心の音（主音）と、そこから作ったスケールの 7 音。</li>
+<li>五度圏で隣のキーは 1 音違い。♯・♭ の数は五度圏の位置で決まる。</li>
+<li>メジャースケールの 6 番目から始めるとマイナースケール（平行調）。使う音は同じ。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>C・G・F のメジャースケールを、右手だけで 1 オクターブ上って下りる。「全全半全全全半」と声に出しながら、黒鍵がどこに入るかを確かめる。</li>
+<li>慣れたら D・B♭・A・E♭ も加える。1 日 1 キーずつ増やせば十分です。</li>
+<li>C メジャースケールを弾いたあと、同じ白鍵を A から A まで弾く。雰囲気の違いを確かめる。</li></ol>
+<div data-w="fig" data-title="右手の指番号（1 オクターブ上るとき）" data-cap="数字は指番号です（1＝親指、2＝人差し指、3＝中指、4＝薬指、5＝小指）。C と G は 3 の指のあと、親指を下からくぐらせて次の音へ進みます。F だけは 4 の指のあとでくぐらせます。下りるときは同じ指を逆にたどります。">
+<i data-n="C4 D4 E4 F4 G4 A4 B4 C5" data-c="sc" data-labs="1,2,3,1,2,3,4,5" data-t="C メジャー" data-play data-arp="only"></i>
+<i data-n="G3 A3 B3 C4 D4 E4 F#4 G4" data-c="sc" data-labs="1,2,3,1,2,3,4,5" data-t="G メジャー（F が F♯）" data-play data-arp="only"></i>
+<i data-n="F3 G3 A3 Bb3 C4 D4 E4 F4" data-c="sc" data-labs="1,2,3,4,1,2,3,4" data-t="F メジャー（B が B♭）" data-play data-arp="only"></i>
+</div></div>
+</section>
+
+<section class="view" id="c05" hidden>
+<p class="lead">この章が教材全体の要です。音を「C」「G」という名前ではなく、<strong>キーの中で何番目の音か</strong>で捉える見方を身につけます。これができると、どのキーの曲も同じ形に見えるようになります。</p>
+<ul class="can"><li>スケールの音を 1〜7 の番号（度数）で呼べる</li><li>安定した音（1・3・5）と、動きたがる音（2・4・6・7）の違いを耳で感じられる</li><li>知っているメロディを度数で書き、別のキーで弾ける</li></ul>
+
+<h2>度数：主音を 1 として番号を振る</h2>
+<p>キーの主音を 1 として、スケールの音に順に 1〜7 の番号を振ります。これを<strong>度数</strong>（スケールディグリー）と呼びます。番号の代わりに「ドレミファソラシ」で呼ぶ方法もあり、こちらは<strong>階名</strong>（移動ド）と言います。階名では、<strong>どのキーでも主音を「ド」と呼びます</strong>。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>度数</th><td class="m">1</td><td class="m">2</td><td class="m">3</td><td class="m">4</td><td class="m">5</td><td class="m">6</td><td class="m">7</td></tr></thead><tbody>
+<tr><th>階名（移動ド）</th><td>ド</td><td>レ</td><td>ミ</td><td>ファ</td><td>ソ</td><td>ラ</td><td>シ</td></tr>
+<tr><th>いまのキー（<span data-k="key"></span>）での音名</th><td class="m" data-k="d:1"></td><td class="m" data-k="d:2"></td><td class="m" data-k="d:3"></td><td class="m" data-k="d:4"></td><td class="m" data-k="d:5"></td><td class="m" data-k="d:6"></td><td class="m" data-k="d:7"></td></tr>
+<tr><th>特に呼び名のある音</th><td>主音</td><td></td><td></td><td>下属音</td><td>属音</td><td></td><td>導音</td></tr>
+</tbody></table></div>
+<p>右上のキーを切り替えると、3 行目の音名だけが変わり、1・2 行目は変わりません。<strong>音名は絶対的な場所、度数は相対的な役割</strong>です。キー C の G と、キー G の D は、鍵盤の場所は違いますが、どちらも「5」であり、曲の中で同じ働きをします。</p>
+<div data-w="fig" data-title="音名は場所、度数は役割" data-cap="数字は度数で、濃い色が 5 です。キー C では G、キー G では D が「5」。鍵盤の場所は違っても、曲の中で同じ働きをします。3 枚目は、画面右上で選んでいるキーです。">
+<i data-n="C4 D4 E4 F4 A4 B4" data-c="sc" data-n2="G4" data-c2="t" data-labs="1,2,3,4,5,6,7" data-t="キー C：5 は G"></i>
+<i data-n="G3 A3 B3 C4 E4 F#4" data-c="sc" data-n2="D4" data-c2="t" data-labs="1,2,3,4,5,6,7" data-t="キー G：5 は D"></i>
+<i data-n="1 2 3 4 6 7" data-c="sc" data-n2="5" data-c2="t" data-lab="deg" data-t="いまのキー（{key}）：5 は {d:5}"></i>
+</div>
+<div class="box warn"><span class="bt">「ド」という言葉の 2 つの使い方</span><p>「ド」には、鍵盤の C を指す使い方（固定ド）と、キーの主音を指す使い方（移動ド）があります。この教材では混乱を避けるため、<strong>鍵盤の場所は英語名（C D E…）、キーの中の役割は数字（1 2 3…）</strong>で書きます。</p></div>
+
+<h2>安定した音と、動きたがる音</h2>
+<p>キーの中の 7 音は対等ではありません。1・3・5 は<strong>安定した音</strong>で、そこで止まっても落ち着きます。2・4・6・7 は<strong>不安定な音</strong>で、すぐ隣の安定した音へ進みたがります。特に、隣まで半音しかない 2 つの音は引力が強くなります。</p>
+<ul><li><strong>7 → 1</strong>：主音まで半音。最も強い引力（7 を「導音」と呼ぶ理由）</li><li><strong>4 → 3</strong>：これも半音。下向きの強い引力</li><li><strong>2 → 1</strong>、<strong>6 → 5</strong>：全音下の安定した音へ</li></ul>
+<div data-w="degrees" data-title="7 つの音の安定・不安定を、鍵盤で見て聞く"></div>
+<p>この「不安定 → 安定」の動きが、メロディの「まだ続く」「終わった」という感じを作っています。メロディが 2 や 7 で止まると続きが聞きたくなり、1 で止まると終わった感じがします。作曲でフレーズの終わり方を決めるとき、耳コピで主音を探すとき、どちらもこの性質を使います。</p>
+
+<h2>なぜ度数で考えるのか</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>場面</th><th>度数で考えると</th></tr></thead><tbody>
+<tr><td><b>耳コピ</b></td><td>絶対音感がなくても聞き取れる。「この音は 5 だ」という役割は、どのキーでも同じ聞こえ方をするため。</td></tr>
+<tr><td><b>伴奏</b></td><td>コード進行を番号で覚えておけば、歌う人に合わせてキーを変えてもすぐ弾ける。</td></tr>
+<tr><td><b>即興</b></td><td>「いまのコードの 3 番目の音に着地する」のように、手の動きを番号で考えられる。</td></tr>
+<tr><td><b>作曲・分析</b></td><td>キーが違う 2 曲が、実は同じ進行・同じ形だと気づける。覚える量が 12 分の 1 になる。</td></tr>
+</tbody></table></div>
+<p>下の例は、よく知られた 2 つのメロディを度数で書いたものです。再生してから、右上のキーを別のものに変えてもう一度再生してください。鍵盤の場所は変わりますが、度数の並びは同じで、同じ曲に聞こえます。</p>
+<div data-w="kbdemo" data-title="同じ度数は、どのキーでも同じ曲" data-show="deg" data-bpm="112" data-cap="鍵盤の数字は度数です。キーを変えると場所は動きますが、数字の並びは変わりません。">
+<button data-seq="1 1 5 5 6 6 5:2 4 4 3 3 2 2 1:2" data-cap="きらきら星：<b>1 1 5 5 6 6 5 ／ 4 4 3 3 2 2 1</b>。最後は 2 → 1 と下りて、主音で終わります。">きらきら星</button>
+<button data-seq="1 2 3 4 3 2 1:2 3 4 5 6 5 4 3:2" data-cap="かえるの合唱：<b>1 2 3 4 3 2 1 ／ 3 4 5 6 5 4 3</b>。後半は前半と同じ形を 3 から始めたものです。">かえるの合唱</button>
+</div>
+
+<h2>耳で確かめる：いま鳴った音は何番目？</h2>
+<p>度数を耳で聞き取る練習です。先に短いコードの流れ（カデンツ）でキーを耳に入れ、そのあと鳴る 1 音が何番目かを当てます。答えたあと、その音が主音へ戻る動きも鳴るので、「この音はこう進みたがる」という感覚ごと覚えられます。最初は 1・3・5 の 3 択です。</p>
+<div data-w="eartrain" data-mode="degree" data-title="度数の聞き分け"></div>
+<p>この練習は耳コピの土台になります。毎日の練習には<a href="#/ear">「耳」のタブ</a>を、もっと細かい種目には<a href="#/why/c14">第 14 章</a>を使ってください。</p>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>度数＝主音を 1 とした番号。音名は場所、度数は役割。</li>
+<li>1・3・5 は安定。2・4・6・7 は不安定で、隣の安定音へ進みたがる。7→1 と 4→3 は半音で特に強い。</li>
+<li>度数で覚えれば、キーが変わっても同じ形として扱える。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>C メジャースケールを「1、2、3…」と声に出しながら弾く。次に 7 で止めて気持ち悪さを味わってから 1 を弾く。4 で止めて 3 へ下りる動きも試す。</li>
+<li>きらきら星を度数（1 1 5 5 6 6 5…）を見ながら、キー C・G・F の 3 つで弾く。</li>
+<li>自分の知っている童謡を 1 つ選び、キー C で音を探して度数で紙に書く。それを別のキーで弾く。</li>
+<li>弾く前に度数を歌う。「いち・いち・ご・ご…」でも「ド・ド・ソ・ソ…」でも構いません。歌えた音は聞き取れるようになります。</li></ol></div>
+</section>
+
+<section class="view" id="c06" hidden>
+<p class="lead">3 つ以上の音を同時に鳴らしたものがコード（和音）です。最も基本になる 3 音のコード「三和音」を、自分で組み立てられるようにします。</p>
+<ul class="can"><li>コードネーム（C、Am など）を見て、押さえる 3 音が分かる</li><li>メジャー・マイナー・ディミニッシュ・オーギュメントの 4 種類を作り分けられる</li><li>メジャーとマイナーを耳で聞き分けられる</li></ul>
+
+<h2>三和音＝ルートの上に、3 度を 2 回積む</h2>
+<p>土台になる音を<strong>ルート（根音）</strong>と呼びます。ルートから 3 度上の音、さらにそこから 3 度上の音を重ねた 3 音が<strong>三和音（トライアド）</strong>です。3 音はそれぞれ、ルート・3 度・5 度と呼びます（5 度は、ルートから数えて 5 度上だからです）。</p>
+<p>3 度には長（半音 4）と短（半音 3）の 2 種類があるので、積み方の組み合わせで 4 種類の三和音ができます。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>種類</th><th>書き方（ルートが C のとき）</th><th>半音の積み方</th><th>響き</th><th>使われる頻度</th></tr></thead><tbody>
+<tr><td><b>メジャー</b></td><td class="m">C</td><td class="m">4 ＋ 3</td><td>明るい・安定</td><td>非常に多い</td></tr>
+<tr><td><b>マイナー</b></td><td class="m">Cm</td><td class="m">3 ＋ 4</td><td>暗い・切ない</td><td>非常に多い</td></tr>
+<tr><td>ディミニッシュ</td><td class="m">Cdim</td><td class="m">3 ＋ 3</td><td>不安・縮こまる</td><td>つなぎ役として時々</td></tr>
+<tr><td>オーギュメント</td><td class="m">Caug</td><td class="m">4 ＋ 4</td><td>浮いて落ち着かない</td><td>まれ</td></tr>
+</tbody></table></div>
+<div data-w="chord" data-q=",m,dim,aug" data-title="三和音を組み立てる"></div>
+
+<h2>コードネームの読み方</h2>
+<ul><li><strong>大文字のアルファベット</strong>がルート。♯ や ♭ が付くこともあります（B♭、F♯ など）。</li><li><strong>何も付かなければメジャー</strong>。<span class="m">C</span> は「C メジャー」。</li><li><strong>小文字の m が付けばマイナー</strong>。<span class="m">Cm</span> は「C マイナー」。</li><li><span class="m">dim</span>、<span class="m">aug</span> はそれぞれディミニッシュ、オーギュメント。</li></ul>
+
+<h2>明るさを決めるのは、真ん中の 1 音</h2>
+<p>メジャーとマイナーは、ルートと 5 度が共通で、<strong>真ん中の 3 度が半音違うだけ</strong>です。3 度を半音下げるとメジャーがマイナーになります。</p>
+<div data-w="kbdemo" data-title="メジャー ⇄ マイナー：違いは 3 度だけ" data-show="deg" data-cap="数字は度数です。">
+<button data-seq="1+3+5:3 1+b3+5:3" data-cap="上が <b>メジャー（1・3・5）</b>、次が <b>マイナー（1・♭3・5）</b>。動いたのは真ん中の 1 音だけです。">メジャー → マイナー</button>
+<button data-seq="1 3 5 1+3+5:3" data-cap="メジャー：ルートから半音 4 つ、そこから半音 3 つ。">メジャーを 1 音ずつ</button>
+<button data-seq="1 b3 5 1+b3+5:3" data-cap="マイナー：ルートから半音 3 つ、そこから半音 4 つ。">マイナーを 1 音ずつ</button>
+</div>
+<p>3 音の役割をまとめると、<strong>ルート＝コードの名前と土台</strong>、<strong>3 度＝明るいか暗いかの性格</strong>、<strong>5 度＝厚み</strong>です。5 度は省いてもコードの性格は変わりませんが、3 度を省くとメジャーかマイナーか分からなくなります。</p>
+
+<h2>24 個を「形」で覚える</h2>
+<p>メジャー 12 個・マイナー 12 個を 1 つずつ暗記する必要はありません。押さえたときの白鍵・黒鍵の並びが同じものをまとめると、数個のグループになります。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>押さえた形（下から）</th><th>メジャー</th><th>マイナー</th></tr></thead><tbody>
+<tr><td>白・白・白</td><td class="m">C　F　G</td><td class="m">Dm　Em　Am</td></tr>
+<tr><td>白・黒・白</td><td class="m">D　E　A</td><td class="m">Cm　Fm　Gm</td></tr>
+<tr><td>黒・白・黒</td><td class="m">D♭　E♭　A♭</td><td class="m">C♯m　F♯m　G♯m</td></tr>
+<tr><td>その他</td><td class="m">F♯（黒黒黒）　B♭（黒白白）　B（白黒黒）</td><td class="m">E♭m（黒黒黒）　B♭m（黒黒白）　Bm（白白黒）</td></tr>
+</tbody></table></div>
+<p>形を忘れたら、いつでも「ルートから半音 4 つ、3 つ（メジャー）」「3 つ、4 つ（マイナー）」と数えれば作れます。</p>
+<div data-w="fig" data-title="押さえた形を鍵盤で見る（濃い色がルート）" data-cap="形が同じコードは、手の形を変えずに横へ動かすだけで押さえられます。">
+<i data-n="E4 G4" data-c="sc" data-n2="C4" data-c2="t" data-labs="C,E,G" data-t="C：白・白・白" data-sub="F・G・Dm・Em・Am も同じ形"></i>
+<i data-n="F#4 A4" data-c="sc" data-n2="D4" data-c2="t" data-labs="D,F♯,A" data-t="D：白・黒・白" data-sub="E・A も同じ形"></i>
+<i data-n="Eb4 G4" data-c="sc" data-n2="C4" data-c2="t" data-labs="C,E♭,G" data-t="Cm：白・黒・白" data-sub="Fm・Gm も同じ形"></i>
+<i data-n="F4 Ab4" data-c="sc" data-n2="Db4" data-c2="t" data-labs="D♭,F,A♭" data-t="D♭：黒・白・黒" data-sub="E♭・A♭ も同じ形"></i>
+</div>
+
+<h2>耳で確かめる</h2>
+<div data-w="eartrain" data-mode="quality" data-title="コードの種類の聞き分け"></div>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>三和音＝ルート・3 度・5 度。メジャーは半音 4＋3、マイナーは 3＋4。</li>
+<li>何も付かないのがメジャー、m がマイナー。</li>
+<li>メジャーとマイナーの違いは 3 度の半音 1 つ。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>右手で C・F・G、Dm・Em・Am を押さえる（どれも白鍵 3 つ、1 つ飛ばし）。指は親指・中指・小指。</li>
+<li>C → Cm → C と、中指だけを半音動かして明暗を切り替える。同じことを F、G、D、A でも行う。</li>
+<li>左手でルートを 1 音（低い所で）、右手で三和音を押さえる。これが伴奏の最小の形です。</li>
+<li>コード名をランダムに 10 個紙に書き（例：A♭、F♯m…）、半音を数えて押さえる。</li></ol>
+<div data-w="fig" data-title="指番号と、伴奏の最小の形" data-cap="数字は指番号です。両手とも親指が 1、小指が 5。3 枚目は上の 3 番の形で、うすい色が左手、濃い色が右手です。">
+<i data-n="C4 E4 G4" data-c="sc" data-labs="1,3,5" data-t="右手：親指・中指・小指"></i>
+<i data-n="C3 E3 G3" data-c="sc" data-labs="5,3,1" data-t="左手：小指・中指・親指"></i>
+<i data-n="C3" data-c="sc" data-n2="C4 E4 G4" data-c2="t" data-labs="C,C,E,G" data-t="左手でルート 1 音 ＋ 右手で三和音" data-play></i>
+</div></div>
+</section>
+
+<section class="view" id="c07" hidden>
+<p class="lead">1 つのキーの中で自然に使えるコードは 7 つです。そして 7 つは、働きによって 3 つのグループに分かれます。コード進行のほとんどは、この 3 つのグループの間を行き来する動きとして理解できます。</p>
+<ul class="can"><li>どのキーでも、そのキーの 7 つのコードをすぐ言える</li><li>コードをローマ数字（I、IV、V…）で読める</li><li>トニック・サブドミナント・ドミナントの働きを耳で感じられる</li><li>フレーズの終わり方（終止）の種類を聞き分けられる</li></ul>
+
+<h2>スケールの音だけで、1 つ飛ばしに積む</h2>
+<p>スケールの 7 音それぞれをルートにして、<strong>スケールの音だけを使って</strong> 1 つ飛ばしに 3 音積みます（1・3・5 番目、2・4・6 番目、…）。こうしてできる 7 つのコードを<strong>ダイアトニックコード</strong>と呼びます。そのキーの曲の大半は、この 7 つでできています。</p>
+<div data-w="diatonic" data-title="いまのキーのダイアトニックコード（押すと鳴ります）"></div>
+<p>積む音をスケールの音に限っているので、場所によって 3 度が長くなったり短くなったりし、メジャーとマイナーが自動的に決まります。その並びは<strong>どのメジャーキーでも同じ</strong>です。</p>
+<p class="big">I　IIm　IIIm　IV　V　VIm　VIIdim</p>
+<p>1・4・5 番目がメジャー、2・3・6 番目がマイナー、7 番目だけがディミニッシュ。右上のキーを変えて、コード名が変わっても並びの型が変わらないことを確かめてください。</p>
+
+<h2>ローマ数字：コードを度数で書く</h2>
+<p>コードを、ルートの度数を表すローマ数字で書きます。I（1）、II（2）、III（3）、IV（4）、V（5）、VI（6）、VII（7）。マイナーなら m を付けます。<span class="m">VIm</span> は「6 番目の音をルートにしたマイナーコード」という意味で、いまのキーでは <b data-k="ch:VIm"></b> です。</p>
+<p>この教材では、コードを <button data-ch="V"></button> のように「度数＋いまのキーでの名前」で表示します。押すと鳴ります。</p>
+
+<h2>3 つの機能：安定・広がり・緊張</h2>
+<p>7 つのコードは、聞いたときの働きで 3 つに分けられます。この働きを<strong>機能</strong>と呼びます。</p>
+<div class="fnmap">
+  <div class="fb2 t"><b>T　トニック</b><span>I・VIm・IIIm<br>安定。落ち着く「家」。曲はここで始まり、ここで終わる。</span></div>
+  <div class="arw">→</div>
+  <div class="fb2 s"><b>S　サブドミナント</b><span>IV・IIm<br>広がり。家を出て、少し遠くへ行った感じ。</span></div>
+  <div class="arw">→</div>
+  <div class="fb2 d"><b>D　ドミナント</b><span>V・VIIdim<br>緊張。トニックへ帰りたい気持ちが最も強い。</span></div>
+  <div class="arw">→ T</div>
+</div>
+<p>コード進行の基本の流れは <strong>T → S → D → T</strong>（家を出て、遠くへ行き、帰ってくる）です。まずこれを耳に入れてください。</p>
+<div data-w="prog" data-title="機能の流れを聞く" data-legend data-bpm="92">
+<div data-v="I IV V I" data-name="T → S → D → T">基本形。家 → 広がり → 緊張 → 家。</div>
+<div data-v="I V I %" data-name="T → D → T">広がりを飛ばして、緊張と解決だけ。</div>
+<div data-v="I IV I %" data-name="T → S → T">緊張を通らずに、やわらかく戻る。</div>
+<div data-v="I IV V V" data-name="D で止める">V で止まると、続きが欲しくなります。</div>
+</div>
+<p><strong>なぜ V は I に帰りたがるのか。</strong>V のコードの中には、スケールの 7 番目の音（導音）が入っています。第 5 章で見たとおり、7 は主音へ半音で上がりたがる最も不安定な音です。V が鳴ると 7 の引力がコード全体に働き、I へ進むと 7 が 1 に着地して緊張がほどけます。</p>
+
+<h2>代理コード：同じ機能の中で入れ替える</h2>
+<p>同じグループのコードは、3 音のうち 2 音が共通しています（たとえば I と VIm）。そのため、<strong>同じ機能のコードどうしは入れ替えられます</strong>。入れ替えても流れは保たれ、色合いだけが変わります。これを<strong>代理コード</strong>と呼びます。</p>
+<div data-w="fig" data-title="同じ機能のコードは、鍵盤が 2 つ重なる" data-cap="数字は度数です。濃い色が 2 つのコードに共通する音、うすい色が片方にしかない音です。違うのは端の 1 音だけなので、入れ替えても働きが変わりません。">
+<i data-n="6, 5" data-c="sc" data-n2="1 3" data-c2="t" data-lab="deg" data-t="{ch:I} と {ch:VIm}：1・3 が共通"></i>
+<i data-n="1 7" data-c="sc" data-n2="3 5" data-c2="t" data-lab="deg" data-t="{ch:I} と {ch:IIIm}：3・5 が共通"></i>
+<i data-n="2, 1" data-c="sc" data-n2="4, 6," data-c2="s" data-lab="deg" data-t="{ch:IV} と {ch:IIm}：4・6 が共通"></i>
+<i data-n="5, 4" data-c="sc" data-n2="7, 2" data-c2="d" data-lab="deg" data-t="{ch:V} と {ch:VIIdim}：7・2 が共通"></i>
+</div>
+<div data-w="prog" data-title="同じ流れを、代理コードで色を変える" data-bpm="92">
+<div data-v="I IV V I" data-name="元の形">I・IV・V だけ。明るくまっすぐ。</div>
+<div data-v="I IIm V I" data-name="IV → IIm">S の中で入れ替え。少し柔らかくなります。</div>
+<div data-v="VIm IV V I" data-name="I → VIm">始まりの T を VIm に。出だしが切なくなります。</div>
+<div data-v="I IV V VIm" data-name="最後を VIm">帰る先を VIm に。終わったようで終わらない感じ（偽終止）。</div>
+</div>
+<p>IIIm は、I と V の両方と 2 音ずつ共通なので、文脈によってトニックにもドミナントにも聞こえます。この教材ではトニックの色で表示します。</p>
+
+<h2>終止：フレーズの終わり方</h2>
+<p>文章に「。」「、」「？」があるように、音楽のフレーズにも終わり方の種類があります。これを<strong>終止（カデンツ）</strong>と呼びます。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>名前</th><th>動き</th><th>聞こえ方</th><th>文章でいえば</th></tr></thead><tbody>
+<tr><td><b>全終止</b></td><td><button data-ch="V"></button> → <button data-ch="I"></button></td><td>はっきり終わる</td><td>「。」</td></tr>
+<tr><td><b>半終止</b></td><td>→ <button data-ch="V"></button> で止まる</td><td>続きを待つ</td><td>「、」「？」</td></tr>
+<tr><td><b>偽終止</b></td><td><button data-ch="V"></button> → <button data-ch="VIm"></button></td><td>終わると思ったら続く</td><td>「…と思いきや」</td></tr>
+<tr><td><b>変終止</b></td><td><button data-ch="IV"></button> → <button data-ch="I"></button></td><td>やわらかく終わる</td><td>「…でした。」</td></tr>
+</tbody></table></div>
+<div data-w="prog" data-title="4 つの終止を聞き比べる" data-bpm="92">
+<div data-v="I IV V I" data-name="全終止（V → I）"></div>
+<div data-v="I VIm IV V" data-name="半終止（V で止まる）"></div>
+<div data-v="I IV V VIm" data-name="偽終止（V → VIm）"></div>
+<div data-v="I VIm IV I" data-name="変終止（IV → I）"></div>
+</div>
+<p>童謡やクラシックでは、前半を半終止（問い）で止め、後半を全終止（答え）で終える作りがよく使われます。この「問いと答え」は作曲の章でも使います。</p>
+
+<h2>I・IV・V の 3 つがあれば、どんなメロディにも伴奏が付く</h2>
+<p>I・IV・V の 3 つのコードの音を合わせると、スケールの 7 音がすべて含まれます（I＝1・3・5、IV＝4・6・1、V＝5・7・2）。つまり、スケールのどの音がメロディに来ても、3 つのうちどれかがその音を含んでいます。この 3 つを<strong>スリーコード（主要三和音）</strong>と呼びます。メロディにコードを付ける方法は<a href="#/why/c16">第 16 章</a>で扱います。</p>
+<div data-w="fig" data-title="I・IV・V の音を合わせると、スケールの 7 音がそろう" data-cap="数字は度数です。I＝1・3・5、IV＝4・6・1、V＝5・7・2。右上のキーを変えて、新しいキーでの 3 つの場所も確かめてください。">
+<i data-ch="I" data-lab="deg" data-play data-arp></i><i data-ch="IV" data-lab="deg" data-play data-arp></i><i data-ch="V" data-lab="deg" data-play data-arp></i>
+</div>
+<p>実際のポップスを大量に集計した分析でも、最もよく使われるのは I・IV・V と VIm の 4 つです（参考：Hooktheory の集計。<a href="#/why/ref">参考資料</a>）。まずこの 4 つを、どのキーでもすぐ押さえられるようにするのが近道です。</p>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>ダイアトニックコード＝スケールの音だけで作る 7 つ。並びは常に I・IIm・IIIm・IV・V・VIm・VIIdim。</li>
+<li>機能は 3 つ：T（I・VIm・IIIm）安定、S（IV・IIm）広がり、D（V・VIIdim）緊張。</li>
+<li>基本の流れは T → S → D → T。同じ機能のコードは入れ替えられる。</li>
+<li>V → I が最も強い終わり方。V で止めると続きが欲しくなる。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>キー C で、左手ルート・右手三和音で 7 つのダイアトニックコードを順に上る。次にキー G・F でも行う。</li>
+<li>I → IV → V → I を、キー C・G・F・D で弾く。ローマ数字を声に出しながら。</li>
+<li>I → IV → V で止めて 5 秒待ち、それから I を弾く。緊張がほどける感じを確かめる。</li>
+<li>I → IV → V → I の IV を IIm に、最初の I を VIm に替えて、色の変化を聞く。</li></ol></div>
+</section>
+
+<section class="view" id="c08" hidden>
+<p class="lead">コードの 3 音は、どの順番に並べても同じコードです。並べ方を選ぶことで、手の移動が減り、コードのつながりがなめらかになります。伴奏が「それらしく」聞こえるかどうかは、ここで決まります。</p>
+<ul class="can"><li>三和音を 3 通りの並べ方（転回形）で押さえられる</li><li>コードが変わるとき、右手を最小の動きでつなげる</li><li>分数コード（C/E など）を読んで弾ける</li><li>低い音域で音を詰めすぎない配置ができる</li></ul>
+
+<h2>転回形：同じ 3 音の並べ替え</h2>
+<p>ルートが一番下にある形を<strong>基本形</strong>と呼びます。一番下の音を 1 オクターブ上に移すと<strong>第 1 転回形</strong>（3 度が一番下）、もう一度移すと<strong>第 2 転回形</strong>（5 度が一番下）になります。構成音は同じなので、コードの名前も性格も変わりません。</p>
+<div data-w="chord" data-q=",m" data-title="転回形を見る（「並べ方」を切り替える）"></div>
+<div data-w="fig" data-title="いまのキーの I を 3 通りに並べる" data-cap="R＝ルート、3・5＝3 度・5 度。一番下に来る音が変わるだけで、押さえている 3 音は同じです。指番号は右手の目安です。">
+<i data-ch="I" data-lab="iv" data-t="基本形（R が下）" data-sub="右手の指 1・3・5" data-play data-arp></i>
+<i data-ch="I" data-inv="1" data-lab="iv" data-t="第 1 転回形（3 が下）" data-sub="右手の指 1・2・5" data-play data-arp></i>
+<i data-ch="I" data-inv="2" data-lab="iv" data-t="第 2 転回形（5 が下）" data-sub="右手の指 1・3・5" data-play data-arp></i>
+</div>
+
+<h2>なめらかにつなぐ：共通の音は残し、残りは一番近い音へ</h2>
+<p>コードが変わるたびに基本形で押さえ直すと、手が大きく跳び、音もぶつ切りに聞こえます。次の 2 つの原則でつなぐと、動きが最小になります。この考え方を<strong>ボイスリーディング</strong>と呼びます。</p>
+<ol><li>前のコードと<strong>共通する音は、そのまま押さえ続ける</strong>。</li><li>残りの音は、<strong>次のコードの音のうち一番近いもの</strong>へ動かす（たいてい隣の鍵盤）。</li></ol>
+<div data-w="fig" data-title="I → IV → V → I を、一番近い形でつなぐ（右手）" data-cap="I → IV は一番下の音を押さえたまま、残り 2 音を隣へ上げます。IV → V は共通の音がないので、3 音とも近い方へ下げます。V → I は一番上の音を押さえたまま、残り 2 音を隣へ上げます。手は最初の位置からほとんど動きません。">
+<i data-n="1 3 5" data-c="t" data-t="{ch:I}（基本形）"></i>
+<i data-n="1 4 6" data-c="s" data-t="→ {ch:IV}（第 2 転回形）"></i>
+<i data-n="7, 2 5" data-c="d" data-t="→ {ch:V}（第 1 転回形）"></i>
+<i data-n="1 3 5" data-c="t" data-t="→ {ch:I}（基本形）"></i>
+</div>
+<div data-w="prog" data-title="基本形だけ vs. なめらかにつなぐ" data-showmove data-bpm="88">
+<div data-v="I IV V I" data-rootpos data-name="基本形だけ">右手が毎回ルートを一番下にして跳んでいます。</div>
+<div data-v="I IV V I" data-name="なめらかにつなぐ">同じコードですが、近い転回形を選んでいます。右手の移動量を比べてください。</div>
+<div data-v="I VIm IV V" data-rootpos data-name="基本形だけ（1645）"></div>
+<div data-v="I VIm IV V" data-name="なめらかにつなぐ（1645）">I → VIm は 2 音が共通なので、動くのは 1 音だけです。</div>
+</div>
+<p>この教材の再生は、特に断りがない限り「なめらかにつなぐ」方で鳴らしています。鍵盤の図で、右手がほとんど同じ場所にとどまっていることを確かめてください。</p>
+<p><strong>一番上の音に注意。</strong>コードの中で最も高い音（トップノート）は、メロディのように耳に残ります。伴奏でトップノートが大きく跳ばないようにすると落ち着き、逆に意図して上げていくと盛り上がりが作れます。</p>
+
+<h2>分数コード：ベースを別の音にする</h2>
+<p><span class="m">C/E</span> のように斜線で書かれたコードを<strong>分数コード</strong>（オンコード）と呼びます。「斜線の左がコード、右が一番低い音（ベース）」という意味で、<span class="m">C/E</span> は「右手で C のコード、左手で E」です。ローマ数字では <span class="m">I/III</span> と書きます。</p>
+<div data-w="fig" data-title="分数コードの押さえ方" data-cap="うすい色が左手のベース、濃い色が右手のコードです。右手のコードは変えずに、左手だけをルート以外の音に替えます。">
+<i data-ch="I" data-lh data-t="{ch:I}：左手もルート" data-play></i>
+<i data-ch="I/III" data-t="{ch:I/III}：左手は 3 度の音" data-play></i>
+<i data-ch="V/VII" data-t="{ch:V/VII}：左手は V の 3 度の音" data-play></i>
+</div>
+<p>使う目的は主に 3 つです。</p>
+<ul><li><strong>ベースを階段のようになめらかに動かす</strong>。最も多い使い方です。</li><li><strong>ベースを同じ音で保ち続ける</strong>（ペダルポイント）。上のコードだけが変わり、じわじわ緊張が高まります。</li><li><strong>コードの響きを軽くする</strong>。ルートが一番下にないと、安定感が少し弱まり、次へ進みたい感じが出ます。</li></ul>
+<div data-w="prog" data-title="分数コードでベースをつなぐ" data-bpm="92">
+<div data-v="I V VIm IIIm IV I IV V" data-name="カノン進行（そのまま）">ベースが上下に跳びます。</div>
+<div data-v="I V/VII VIm IIIm/V IV I/III IIm V" data-name="ベースを 1 音ずつ下げる">ベースが 1・7・6・5・4・3・2 と階段で下ります。コードはほぼ同じなのに、ずっと流れるように聞こえます。</div>
+<div data-v="I IV/I V/I I" data-name="ベースを保つ（ペダル）">左手は主音のまま、右手だけが動きます。</div>
+</div>
+<p>耳コピでは、<strong>「ベースが階段状に動いていたら分数コードを疑う」</strong>が強い手がかりになります。</p>
+
+<h2>音域の決まり：低い所では音を詰めない</h2>
+<p>同じ 3 度でも、高い音域ではきれいに響き、低い音域では濁ります。低い音どうしが近いと、聞き取りにくいうなりが生じるためです。目安として、<strong>真ん中のドの 1 オクターブ下（C3）より低い所では、3 度のように狭い間隔で音を重ねない</strong>ようにします。</p>
+<div data-w="kbdemo" data-title="同じ C のコードを、音域と並べ方を変えて" data-lo="36" data-hi="72">
+<button data-seq="C2+E2+G2:4" data-cap="低い所で 3 音を詰めると、濁って重くなります。">低く詰める（濁る）</button>
+<button data-seq="C2+G2+E3:4" data-cap="同じ 3 音でも、間隔を広げる（ルート・5 度・10 度）とすっきり響きます。">低く広げる</button>
+<button data-seq="C2+C3:4" data-cap="オクターブ。左手のベースの基本形です。">オクターブ</button>
+<button data-seq="C4+E4+G4:4" data-cap="真ん中あたりなら、詰めてもきれいです。右手の和音はこの音域に置きます。">真ん中で詰める</button>
+</div>
+<p>このため、ピアノ伴奏では<strong>左手は単音・オクターブ・5 度など広い間隔、右手は真ん中の音域で和音を詰めて押さえる</strong>という分担が基本になります。</p>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>転回形＝同じ 3 音の並べ替え。コードの性格は変わらない。</li>
+<li>つなぐときは、共通音を残し、残りを一番近い音へ。</li>
+<li>分数コード X/Y は「右手 X、左手 Y」。ベースが階段状に動くときに使う。</li>
+<li>低い音域では間隔を広く、真ん中の音域で和音を詰める。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>C のコードを、基本形 → 第 1 転回 → 第 2 転回 → 1 オクターブ上の基本形と、右手で上っていく。F、G、Am、Dm でも行う。</li>
+<li>I → IV → V → I を、右手を「基本形から始める」「第 1 転回から始める」「第 2 転回から始める」の 3 通りで、どれも最小の動きでつなぐ。左手はルート。</li>
+<li>カノン進行のベース下降版（「分数コードでベースをつなぐ」の図の 2 つ目）を、左手のベースだけ先に弾いてから、右手のコードを付ける。</li></ol></div>
+</section>
+
+<section class="view" id="c09" hidden>
+<p class="lead">三和音にもう 1 音足すと、響きに奥行きが出ます。ポップスやジャズで「おしゃれ」に聞こえるコードの正体はたいていこれです。あわせて、3 度を別の音に置き換えるコードも扱います。</p>
+<ul class="can"><li>主なセブンスコード（M7・7・m7・m7(♭5)）を作って聞き分けられる</li><li>V7 が I へ強く進みたがる理由を説明できる</li><li>sus4・add9 などの記号が読める</li><li>右手でルートを省いた押さえ方ができる</li></ul>
+
+<h2>セブンスコード：3 度をもう 1 回積む</h2>
+<p>三和音の 5 度の上に、さらに 3 度を積んだ 4 音のコードが<strong>セブンスコード</strong>です。4 つ目の音がルートから数えて 7 度上なので、この名前が付いています。7 度には長（半音 11）と短（半音 10）があるため、元の三和音との組み合わせで種類が分かれます。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>記号（ルート C）</th><th>読み方</th><th>中身</th><th>響き</th></tr></thead><tbody>
+<tr><td class="m">CM7</td><td>メジャーセブンス</td><td>メジャー三和音 ＋ 長 7 度</td><td>透明・おしゃれ・浮遊感</td></tr>
+<tr><td class="m">C7</td><td>セブンス（ドミナントセブンス）</td><td>メジャー三和音 ＋ 短 7 度</td><td>次へ進みたい強い緊張</td></tr>
+<tr><td class="m">Cm7</td><td>マイナーセブンス</td><td>マイナー三和音 ＋ 短 7 度</td><td>柔らかい暗さ</td></tr>
+<tr><td class="m">Cm7(♭5)</td><td>マイナーセブンス・フラットファイブ</td><td>ディミニッシュ三和音 ＋ 短 7 度</td><td>暗く不安定</td></tr>
+<tr><td class="m">Cdim7</td><td>ディミニッシュセブンス</td><td>短 3 度を 3 回積む</td><td>強い不安。つなぎ役</td></tr>
+</tbody></table></div>
+<div class="box warn"><span class="bt">記号の読み間違いに注意</span><p><strong>大文字の M はメジャーセブンス、何も付かない 7 は短 7 度</strong>です。<span class="m">CM7</span> と <span class="m">C7</span> は 1 音違うだけですが、働きがまったく違います。<span class="m">CM7</span> は <span class="m">Cmaj7</span> や <span class="m">C△7</span> とも書きます。</p></div>
+<div data-w="fig" data-title="三和音に 7 度を 1 音足す（いまのキーの I と V）" data-cap="R＝ルート。7 と ♭7 は半音違いです。M7 の一番上の音は、1 オクターブ上のルートのすぐ半音下。7（ドミナントセブンス）の一番上の音は、全音下に来ます。">
+<i data-ch="I" data-lab="iv" data-play data-arp></i><i data-ch="IM7" data-lab="iv" data-play data-arp></i><i data-ch="V" data-lab="iv" data-play data-arp></i><i data-ch="V7" data-lab="iv" data-play data-arp></i>
+</div>
+<div data-w="chord" data-q="M7,7,m7,m7b5,dim7" data-title="セブンスコードを組み立てる"></div>
+
+<h2>ダイアトニックのセブンス</h2>
+<p>第 7 章と同じように、スケールの音だけで 4 音積むと、7 つのセブンスコードができます。</p>
+<div data-w="diatonic" data-seventh data-title="いまのキーのダイアトニック・セブンス"></div>
+<p class="big">IM7　IIm7　IIIm7　IVM7　V7　VIm7　VIIm7(♭5)</p>
+<p>注目するのは <strong>V だけが「7」（ドミナントセブンス）になる</strong>ことです。I と IV は M7、マイナーの 3 つは m7。「7」の形を持つのはキーの中で V だけなので、この響きが鳴ると耳は「これは V だ、次は I だ」と感じます。</p>
+
+<h2>V7 → I が強い理由：トライトーンの解決</h2>
+<p>V7 の中には、スケールの 7 番目と 4 番目の音が入っています。この 2 音の距離は半音 6 つ、第 3 章で見た最も不安定な音程<strong>トライトーン</strong>です。そして第 5 章で見たとおり、7 は 1 へ、4 は 3 へ、どちらも半音で進みたがります。V7 から I へ進むと、この 2 音が同時に半音動いて安定した音に着地します。これが最も強い解決の正体です。</p>
+<div data-w="kbdemo" data-title="トライトーンが解決する動き" data-show="deg" data-cap="数字は度数です。">
+<button data-seq="7+4':3 1'+3':3" data-cap="<b>7 と 4</b>（トライトーン）が、<b>1 と 3</b> へ。7 は半音上へ、4 は半音下へ、互いに逆向きに動きます。">7 と 4 → 1 と 3</button>
+<button data-seq="5,+7+2'+4':3 1,+1'+3'+5':3" data-cap="ベースを付けた全体。<b>V7 → I</b>。">V7 → I の全体</button>
+<button data-seq="5,+7+2':3 1,+1'+3':3" data-cap="7 度（4 番目の音）を抜いた <b>V → I</b>。これでも解決しますが、V7 の方が強く引っぱられます。">比較：V → I</button>
+</div>
+
+<h2>3 度を置き換える・音を足す</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>記号</th><th>中身</th><th>響きと使い道</th></tr></thead><tbody>
+<tr><td class="m">Csus4</td><td>3 度を 4 度に置き換える（C・F・G）</td><td>明暗が決まらず宙に浮く。すぐ元のコードに戻して解決させることが多い（<span class="m">Csus4 → C</span>）</td></tr>
+<tr><td class="m">Csus2</td><td>3 度を 2 度に置き換える（C・D・G）</td><td>開放的で透明</td></tr>
+<tr><td class="m">Cadd9</td><td>三和音に 9 度（＝2 度の 1 オクターブ上）を足す</td><td>きらっとした明るさ。J-POP のピアノで頻出</td></tr>
+<tr><td class="m">C6</td><td>三和音に 6 度を足す</td><td>懐かしく軽い。曲の最後の和音にも</td></tr>
+</tbody></table></div>
+<div data-w="chord" data-q="sus4,sus2,add9,6" data-title="置き換え・足し算のコード"></div>
+<div data-w="fig" data-title="3 度を置き換える・9 度を足す（いまのキーの I）" data-cap="R＝ルート。sus4 は 3 度が 4 度へ、sus2 は 2 度へ動いた形です。add9 は三和音をそのままにして、9 度（ルートの全音上の音の 1 オクターブ上）を足します。">
+<i data-ch="I" data-lab="iv" data-play></i><i data-ch="Isus4" data-lab="iv" data-play></i><i data-ch="Isus2" data-lab="iv" data-play></i><i data-ch="Iadd9" data-lab="iv" data-play></i>
+</div>
+
+<h2>テンション：さらに上に積む音</h2>
+<p>セブンスコードの上に、さらに 3 度ずつ積んだ音を<strong>テンション</strong>と呼びます。9 度（2 度と同じ音）、11 度（4 度）、13 度（6 度）の 3 つです。響きに色を足す音で、コードの機能は変えません。最初は次の 2 点だけ覚えてください。</p>
+<ul><li><strong>9 度はたいていのコードに足せる</strong>。迷ったら 9 度（ルートの全音上の音）を足すと、響きが豊かになります。</li><li><strong>メジャー系のコードに 4 度（11 度）は足さない</strong>。3 度のすぐ半音上に来て、強くぶつかるからです。このように避ける音を<strong>アヴォイドノート</strong>と呼びます。</li></ul>
+
+<h2>聞き比べ：同じ進行を、三和音とセブンスで</h2>
+<div data-w="prog" data-title="音を足すと響きがどう変わるか" data-bpm="84">
+<div data-v="I VIm IIm V" data-name="三和音だけ">はっきり、まっすぐ。</div>
+<div data-v="IM7 VIm7 IIm7 V7" data-name="セブンス">奥行きが出て、大人びた響きになります。</div>
+<div data-v="IM9 VIm9 IIm9 V9" data-name="9 度も足す">さらに柔らかく広がります。</div>
+<div data-v="I IV V7sus4,V7 I" data-name="sus4 で焦らす">V7 の前に sus4 を置いて、解決を 1 段階遅らせます。</div>
+</div>
+
+<h2>実用的な押さえ方：右手はルートを省いてよい</h2>
+<p>4 音や 5 音のコードを片手で全部押さえる必要はありません。<strong>左手がルートを弾いているので、右手はルートを省けます</strong>。コードの性格を決めるのは 3 度と 7 度なので、右手は「3 度・7 度」を中心に、5 度や 9 度を加えて 3 音ほどにまとめます。上の図の「9 度も足す」は、右手がルートを弾いていません。</p>
+<div data-w="fig" data-title="左手がルート、右手は 3 度と 7 度を中心に" data-cap="文字は、そのコードのルートから数えた度数です（R＝ルート）。うすい色が左手、濃い色が右手。右手はルートを弾かず、3 音だけ押さえています。">
+<i data-n="1," data-c="sc" data-n2="3 5 7" data-c2="t" data-labs="R,3,5,7" data-t="{ch:IM7}" data-play></i>
+<i data-n="2," data-c="sc" data-n2="1 4 6" data-c2="s" data-labs="R,♭7,♭3,5" data-t="{ch:IIm7}" data-play></i>
+<i data-n="5," data-c="sc" data-n2="7, 2 4" data-c2="d" data-labs="R,3,5,♭7" data-t="{ch:V7}" data-play></i>
+</div>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>セブンス＝三和音＋ 7 度。M7（長 7 度）と 7（短 7 度）を読み間違えない。</li>
+<li>ダイアトニックでは V だけが「7」。中のトライトーン（7 と 4）が I の 1 と 3 へ解決する。</li>
+<li>sus4 は 3 度の保留、add9 は彩り。9 度は足しやすく、メジャー系の 4 度は避ける。</li>
+<li>左手にルートがあれば、右手は 3 度と 7 度を中心に押さえる。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>C → CM7 → C7 と、右手の一番上の音だけを C・B・B♭ と半音ずつ下げて弾き、響きの違いを聞く。</li>
+<li>キー C で、G7 → C を「左手 G、右手 B・F」→「左手 C、右手 C・E」と弾く。B が C へ、F が E へ動くことを指で確かめる。</li>
+<li>キー C のダイアトニック・セブンスを、左手ルート・右手「3 度・5 度・7 度」で順に上る。</li>
+<li>I → IV → V → I の各コードに 9 度を足してみる（C なら D を足す）。</li></ol></div>
+</section>
+
+<section class="view" id="c10" hidden>
+<p class="lead">世の中の曲の多くは、少数の「型」になったコード進行を使っています。型を度数で覚えておくと、耳コピでは当たりが付けやすくなり、伴奏・即興・作曲ではそのまま土台として使えます。</p>
+<ul class="can"><li>代表的な進行を、度数で言えて、どのキーでも弾ける</li><li>進行ごとの雰囲気の違いを聞き分けられる</li><li>同じ進行でも、始める位置を変えると印象が変わることを使える</li></ul>
+<div class="box pre">再生される押さえ方は、<a href="#/why/c08">第 8 章</a>の「なめらかにつなぐ」です。コードの札を押すと、そのコードだけが鳴って、押さえる場所が鍵盤の図に出ます。</div>
+
+<h2>ルートの動き方に自然さの順位がある</h2>
+<p>型を見る前に、原則を 1 つ。コードのルートが<strong>4 度上（＝5 度下）へ動く</strong>とき、最も自然で強く進む感じがします。これを<strong>強進行</strong>と呼びます。V → I がその代表です。この動きを連ねると、<span class="m">IIIm → VIm → IIm → V → I</span> という鎖ができます。多くの定番進行は、この鎖の一部を切り取ったものです。</p>
+<div data-w="prog" data-prog="IIIm VIm IIm V I" data-name="4 度ずつ上る鎖" data-title="強進行の鎖（3 → 6 → 2 → 5 → 1）" data-bpm="96"></div>
+
+<h2>ループして使う 4 コードの型</h2>
+<p>4 つのコードを 1 小節ずつ繰り返す型です。J-POP・洋楽ポップスの土台の大半はこのどれかです。それぞれループ再生して、雰囲気の違いを聞き比べてください。「伴奏の形」も切り替えられます。</p>
+
+<h3>I – V – VIm – IV（1564）</h3>
+<p>世界で最も使われている進行の 1 つ。明るく始まり、VIm で少し陰り、IV で広がってまた I に戻ります。英語圏ではポップパンク進行などと呼ばれます。</p>
+<div data-w="prog" data-prog="I V VIm IV" data-loop data-pick data-legend data-bpm="104" data-style="eight" data-title="1564"></div>
+
+<h3>I – VIm – IV – V（1645）</h3>
+<p>T → T → S → D ときれいに流れ、最後の V が頭の I へ強く戻ります。1950 年代のポップスで多用されたため 50s 進行とも呼ばれます。素直で懐かしい響き。</p>
+<div data-w="prog" data-prog="I VIm IV V" data-loop data-pick data-bpm="104" data-style="eight" data-title="1645"></div>
+
+<h3>I – VIm – IIm – V（1625）</h3>
+<p>1645 の IV を代理の IIm に替えた形。後半が強進行（6 → 2 → 5 → 1）でつながるので、より滑らかに回ります。「循環コード」「イチロクニーゴー」と呼ばれ、ジャズや歌謡曲の基本形です。</p>
+<div data-w="prog" data-prog="IM7 VIm7 IIm7 V7" data-loop data-pick data-bpm="100" data-style="arpR" data-title="1625（セブンスで）"></div>
+
+<h3>IV – V – IIIm – VIm（王道進行・4536）</h3>
+<p>J-POP で最も有名な進行。IV（広がり）から始まり、V で緊張し、I に帰らずに IIIm → VIm へ流れます。一度も I が出てこないので完全には落ち着かず、明るさと切なさが同居します。サビでよく使われます。</p>
+<div data-w="prog" data-prog="IVM7 V7 IIIm7 VIm7" data-loop data-pick data-bpm="100" data-style="eight" data-title="王道進行"></div>
+
+<h3>VIm – IV – V – I（小室進行・6451）</h3>
+<p>VIm から始まるので出だしは暗く切なく、IV → V と盛り上がって I で明るく着地します。1990 年代に小室哲哉さんの曲で多用されたことからこの名で呼ばれます。疾走感のある曲に向きます。</p>
+<div data-w="prog" data-prog="VIm IV V I" data-loop data-pick data-bpm="120" data-style="eight" data-title="小室進行"></div>
+
+<h3>IVM7 – III7 – VIm7 – Vm7・I7（丸サ進行）</h3>
+<p>都会的でおしゃれな進行。元はグローヴァー・ワシントン Jr. の「Just the Two of Us」で、日本では椎名林檎さんの「丸の内サディスティック」から「丸サ進行」と呼ばれます。III7 と Vm7・I7 はキーの外のコードで、仕組みは<a href="#/why/c11">第 11 章</a>で説明します。今は響きだけ覚えてください。最後を IIm7・V7 にする形もあります。</p>
+<div data-w="prog" data-prog="IVM7 III7 VIm7 Vm7,I7" data-loop data-pick data-bpm="92" data-style="s332" data-title="丸サ進行"></div>
+
+<h2>8 小節で一回りする型</h2>
+<h3>カノン進行</h3>
+<p>パッヘルベルの「カノン」に由来する 8 コードの型。前半で少しずつ下がり、後半で I に戻って IV・V で次へつなぎます。なめらかで感動的な雰囲気があり、J-POP のバラードや卒業ソングで多用されます。第 8 章で見たように、ベースを 1 音ずつ下げる形にするとさらに流れます。</p>
+<div data-w="prog" data-title="カノン進行" data-loop data-bpm="96" data-style="arpR">
+<div data-v="I V VIm IIIm IV I IV V" data-name="基本形"></div>
+<div data-v="I V/VII VIm IIIm/V IV I/III IIm V" data-name="ベース下降"></div>
+</div>
+
+<h3>ツーファイブワン（IIm7 – V7 – IM7）</h3>
+<p>S → D → T を強進行だけでつないだ、最も引力の強い着地の型。4 小節や 8 小節の最後に置いて区切りを付けます。ジャズではこれが曲の骨格になります。</p>
+<div data-w="prog" data-prog="IIm7 V7 IM7 %" data-bpm="96" data-style="arpR" data-title="ツーファイブワン"></div>
+
+<h3>12 小節ブルース</h3>
+<p>12 小節で一回りする、ブルース・ロックンロール・ジャズの共通の型。I・IV・V の 3 つすべてを「7」の形で弾くのが特徴で、ずっと少しざらついた緊張が続きます。即興の練習台として世界中で使われています。</p>
+<div data-w="prog" data-prog="I7 IV7 I7 % IV7 % I7 % V7 IV7 I7 V7" data-loop data-bpm="112" data-style="back" data-title="12 小節ブルース"></div>
+
+<h2>始める位置をずらす</h2>
+<p>ループする進行は、何番目のコードから始めるかで印象が変わります。同じ 4 つのコードでも、I から始めれば明るく、VIm から始めれば切なく、IV から始めれば浮いた感じになります。耳は最初に聞いたコードを基準にして聞くからです。</p>
+<div data-w="prog" data-prog="I V VIm IV" data-rot data-loop data-bpm="104" data-style="eight" data-title="1564 を、始める位置を変えて聞く"></div>
+<p>3 番目から始めると <span class="m">VIm – IV – I – V</span>（6415）、4 番目から始めると <span class="m">IV – I – V – VIm</span>（4156）で、どちらも現代のポップスで非常によく使われます。<strong>新しい進行を覚えるより、知っている進行をずらす方が手軽に引き出しを増やせます。</strong></p>
+
+<h2>耳コピでの見分け方</h2>
+<ul><li><strong>最初のコードが明るいか暗いか</strong>を聞く。明るく安定 → I 始まり。明るいが浮いている → IV 始まり。暗い → VIm 始まり。</li><li><strong>ベースの動き</strong>を度数で聞く。「4 → 5 → 3 → 6」なら王道進行、「6 → 4 → 5 → 1」なら小室進行。</li><li>4 小節で同じ形が繰り返されていれば、ループ型。繰り返しがなければ、カノンのような 8 小節型か、次の章の「飾り」が入っています。</li></ul>
+<div data-w="eartrain" data-mode="prog" data-title="コード進行の聞き分け"></div>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>ルートが 4 度上へ動く「強進行」が最も自然。3 → 6 → 2 → 5 → 1 の鎖。</li>
+<li>4 コードのループ型：1564、1645、1625、王道（4536）、小室（6451）、丸サ。</li>
+<li>8 小節型：カノン。区切りの型：ツーファイブワン。即興の練習台：12 小節ブルース。</li>
+<li>同じ進行でも、始める位置で明るさが変わる。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>1564・1645・王道・小室の 4 つを、キー C で、左手ルート・右手和音（最小の動きでつなぐ）で各 4 回ループする。進行の名前と度数を言いながら。</li>
+<li>同じ 4 つを、キー G と F でも弾く。</li>
+<li>好きな曲のコード譜を検索して、サビの進行を度数に直す。この章のどの型に近いかを確かめる。</li></ol></div>
+</section>
+
+<section class="view" id="c11" hidden>
+<p class="lead">ダイアトニックコードだけでも曲は作れますが、実際の曲では、キーにない音を含むコードが要所に入ります。これが「おっ」と耳を引く瞬間を作ります。使われる手口は限られているので、型として覚えます。</p>
+<ul class="can"><li>キーの外のコードが鳴ったとき、どの手口かを見分けられる</li><li>ダイアトニックだけの進行に、キーの外のコードを足せる</li><li>代表的な転調の型が分かる</li></ul>
+<div class="box pre">この章では、キーの外のコードを<span class="tX">紫の点線</span>で表示します。</div>
+
+<h2>1. 次のコードへ向かう V7（セカンダリードミナント）</h2>
+<p>V7 → I の強い引力（第 9 章）は、I 以外のコードに対しても使えます。<strong>次に来るコードを一時的に「I」と見立てて、その 5 度上のセブンスコードを直前に置く</strong>と、次のコードへ強く引っぱられます。これを<strong>セカンダリードミナント</strong>と呼びます。キーの外のコードの中で最もよく使われる手口です。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>向かう先</th><th>直前に置くコード</th><th>元のダイアトニックとの違い</th></tr></thead><tbody>
+<tr><td><button data-ch="VIm"></button></td><td><button data-ch="III7"></button></td><td>IIIm がメジャー（セブンス）に変わる。最頻出。切なさが強まる</td></tr>
+<tr><td><button data-ch="IIm"></button></td><td><button data-ch="VI7"></button></td><td>VIm がメジャー（セブンス）に変わる</td></tr>
+<tr><td><button data-ch="V"></button></td><td><button data-ch="II7"></button></td><td>IIm がメジャー（セブンス）に変わる。明るく押し出す</td></tr>
+<tr><td><button data-ch="IV"></button></td><td><button data-ch="I7"></button></td><td>I に短 7 度が加わる。IV へ流れ込む</td></tr>
+</tbody></table></div>
+<p>見分け方：<strong>本来マイナーのはずの場所（II・III・VI）がメジャーやセブンスになっていて、次のコードのルートが 4 度上</strong>なら、これです。</p>
+<div data-w="fig" data-title="IIIm を III7 に変えて、VIm へ向かう" data-cap="R＝ルート。IIIm の ♭3 を半音上げて 3 にし、♭7 を足すと III7 です（紫＝キーの外の音を含むコード）。半音上がった 3 度の音が、次の VIm のルートへ半音で進みます。">
+<i data-ch="IIIm" data-lab="iv" data-play></i><i data-ch="III7" data-lab="iv" data-play></i><i data-ch="VIm" data-lab="iv" data-play></i>
+</div>
+<div data-w="prog" data-title="セカンダリードミナントを足す前と後" data-legend data-bpm="92">
+<div data-v="IV V IIIm VIm" data-name="元：王道進行"></div>
+<div data-v="IV V III7 VIm" data-name="IIIm → III7">III7 が VIm へ強く引っぱります。J-POP のサビ前でよく聞く響きです。</div>
+<div data-v="I VIm IIm V" data-name="元：1625"></div>
+<div data-v="I VI7 IIm V" data-name="VIm → VI7">VI7 が IIm へ向かいます。</div>
+<div data-v="I II7 V I" data-name="II7 → V">V の前に「V の V」を置く形（ドッペルドミナント）。</div>
+<div data-v="I,I7 IV V I" data-name="I7 → IV">I に短 7 度を加えるだけで、IV へ落ちていく感じが出ます。</div>
+</div>
+
+<h2>2. 同じ主音のマイナーキーから借りる（借用和音）</h2>
+<p>キー C メジャーの曲の中で、C マイナーキーのコードを一時的に使う手口です。主音が同じメジャーとマイナーの関係を<strong>同主調</strong>と呼び、そこから借りたコードを<strong>借用和音</strong>（モーダルインターチェンジ）と呼びます。明るい流れに、急に陰りや意外さが差し込みます。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>コード</th><th>呼び名</th><th>響きと使い方</th></tr></thead><tbody>
+<tr><td><button data-ch="IVm"></button></td><td>サブドミナントマイナー</td><td>明るい IV が急に切なくなる。<span class="m">IV → IVm → I</span> は「泣き」の定番。エンディングにも</td></tr>
+<tr><td><button data-ch="bVI"></button></td><td>♭VI</td><td>意外な明るさ。<span class="m">♭VI → ♭VII → I</span> で力強く I に着く</td></tr>
+<tr><td><button data-ch="bVII"></button></td><td>♭VII</td><td>ロック的な開放感。V の代わりに I へ進む</td></tr>
+</tbody></table></div>
+<div data-w="fig" data-title="IV の 3 度を半音下げると IVm" data-cap="R＝ルート。IV → IVm で動くのは真ん中の 1 音だけです。半音下がったその音が、次の I では 5 度の音へさらに半音下りて落ち着きます。">
+<i data-n="4, 6, 1" data-c="s" data-labs="R,3,5" data-t="{ch:IV}" data-play></i>
+<i data-n="4, b6, 1" data-c="x" data-labs="R,♭3,5" data-t="→ {ch:IVm}" data-play></i>
+<i data-n="5, 1 3" data-c="t" data-labs="5,R,3" data-t="→ {ch:I}（第 2 転回形）" data-play></i>
+</div>
+<div data-w="prog" data-title="借用和音を聞く" data-bpm="92">
+<div data-v="I IV I %" data-name="元：I – IV – I"></div>
+<div data-v="I IV IVm I" data-name="IVm を挟む">IV の 3 度が半音下がって、切なさが差し込みます。</div>
+<div data-v="IV V I %" data-name="元：IV – V – I"></div>
+<div data-v="bVI bVII I %" data-name="♭VI – ♭VII – I">全音ずつ上って I に着く。ゲーム音楽の「クリア」の響き。</div>
+</div>
+
+<h2>3. 半音でつなぐディミニッシュ（パッシングディミニッシュ）</h2>
+<p>全音離れた 2 つのコードの間に、<strong>ベースが半音で上がるディミニッシュコード</strong>を挟む手口です。ベースが 1 → ♯1 → 2 のように半音で階段を上がり、なめらかで少しスリリングなつなぎになります。</p>
+<div data-w="prog" data-title="ディミニッシュでつなぐ" data-bpm="92">
+<div data-v="I IIm V I" data-name="元"></div>
+<div data-v="I,#Idim IIm V I" data-name="I と IIm の間に">ベースが 1 → ♯1 → 2 と半音で上がります。</div>
+<div data-v="IV V VIm %" data-name="元"></div>
+<div data-v="IV,#IVdim V,#Vdim VIm %" data-name="半音で上り続ける">ベースが 4 → ♯4 → 5 → ♯5 → 6。</div>
+</div>
+<p>見分け方：<strong>ベースが半音で上がっていて、間のコードが不安な響き</strong>ならこれです。</p>
+
+<h2>4. コードは同じで、1 音だけ半音で動かす（クリシェ）</h2>
+<p>同じコードを何小節も続けると単調になります。そこで、コードの中の 1 音だけを半音ずつ動かして変化を付ける手口が<strong>クリシェ</strong>です。</p>
+<div data-w="prog" data-title="クリシェ" data-bpm="88">
+<div data-v="VIm VImM7 VIm7 VIm6" data-name="下がるクリシェ">ルートの 1 オクターブ上の音が、半音ずつ下がっていきます。切ない曲の定番。</div>
+<div data-v="I Iaug I6 I7" data-name="上がるクリシェ">5 度の音が半音ずつ上がっていき、最後の I7 が IV へ向かいます。</div>
+</div>
+
+<h2>5. 転調：キーそのものを変える</h2>
+<p>ここまでの手口は一時的な寄り道でした。<strong>転調</strong>は、曲の途中で中心の音そのものを変えます。よく使われる型は次の 3 つです。</p>
+<ul><li><strong>最後のサビで半音または全音上げる</strong>。同じメロディが高くなるので、単純に盛り上がります。新しいキーの V7 を直前に置くと自然に移れます。</li><li><strong>平行調へ移る</strong>（メジャー ⇄ マイナー）。使う音が同じなので気づかれないほど自然です。A メロはマイナー、サビはメジャーなど。</li><li><strong>サビで短 3 度上げる</strong>など、離れたキーへ跳ぶ。場面が切り替わったような効果。</li></ul>
+<div data-w="prog" data-title="最後のサビで上げる" data-bpm="108" data-style="eight">
+<div data-v="I V VIm IV,VI7 II VI VIIm V" data-name="全音上げ">前半 4 小節が元のキー、VI7（＝新しいキーの V7）を合図に、後半は全音上のキーで同じ進行。</div>
+<div data-v="I V VIm IV,bVI7 bII bVI bVIIm bV" data-name="半音上げ">合図は ♭VI7。後半は半音上のキーで同じ進行。</div>
+</div>
+
+<h2>耳コピでの見分け方（早見表）</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>聞こえた手がかり</th><th>まず疑うもの</th></tr></thead><tbody>
+<tr><td>マイナーのはずの場所が明るい。次のコードへ強く引っぱられる</td><td>セカンダリードミナント（III7・VI7・II7）</td></tr>
+<tr><td>明るい IV が急に暗く切なくなった</td><td>IVm</td></tr>
+<tr><td>ベースが半音で上がっていく</td><td>パッシングディミニッシュ</td></tr>
+<tr><td>ベースが階段状に下がる（半音ではなくスケールの音で）</td><td>分数コード（第 8 章）</td></tr>
+<tr><td>コードは変わらないのに、中の 1 音だけ半音で動く</td><td>クリシェ</td></tr>
+<tr><td>主音より全音低いメジャーコードが鳴る</td><td>♭VII</td></tr>
+<tr><td>ある所から先、ずっと音が合わなくなった</td><td>転調。新しい主音を探し直す</td></tr>
+</tbody></table></div>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>セカンダリードミナント＝次のコードを I と見立てた V7。III7 → VIm が最頻出。</li>
+<li>借用和音＝同主調のマイナーから借りる。IVm、♭VI、♭VII。</li>
+<li>パッシングディミニッシュ＝ベースを半音でつなぐ。クリシェ＝1 音だけ半音で動かす。</li>
+<li>転調＝キーそのものを変える。新しいキーの V7 が合図。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>キー C で、F → G → Em → Am と、F → G → E7 → Am を弾き比べる。E7 の G♯ が A へ進む動きを指で確かめる。</li>
+<li>C → F → Fm → C を弾く。F から Fm へは、A を A♭ に半音下げるだけです。</li>
+<li>C → C♯dim → Dm → G → C を弾く。左手のベースが C・C♯・D と半音で上がることを確かめる。</li>
+<li>第 10 章の進行を 1 つ選び、この章の手口を 1 つだけ足してみる。足す前と弾き比べる。</li></ol></div>
+</section>
+
+<section class="view" id="c12" hidden>
+<p class="lead">暗い・切ない曲はマイナーキーで書かれます。考え方はメジャーキーと同じですが、マイナーには 1 つだけ特有の事情があります。それは「V を強くするために、スケールの音を 1 つ変える」ことです。</p>
+<ul class="can"><li>3 種類のマイナースケールの違いと、使い分けの理由が分かる</li><li>マイナーキーの主なコードと定番進行が分かる</li><li>メジャーキーの度数とマイナーキーの度数を読み替えられる</li></ul>
+<div class="box pre">この章の例は、右上のキーの平行調（いまは <b data-k="rel"></b>）で鳴ります。</div>
+
+<h2>3 種類のマイナースケール</h2>
+<p>第 4 章で見た<strong>ナチュラルマイナー</strong>は、メジャースケールと比べて 3・6・7 番目が半音低いスケールです。ところが、このままだと 7 番目の音が主音より全音低く、「主音へ半音で上がる導音」がありません。すると V のコードがマイナー（Vm）になり、主和音へ帰る力が弱くなります。</p>
+<p>そこで、<strong>7 番目だけを半音上げて導音を作った</strong>ものが<strong>ハーモニックマイナー</strong>です。これで V がメジャー（V7）になり、強く解決できます。ただし 6 番目と 7 番目の間が広く空くので、メロディを上るときに 6 番目も半音上げてなめらかにしたのが<strong>メロディックマイナー</strong>です。</p>
+<div data-w="scale" data-types="natmin,harmin,melmin" data-root="rel" data-title="3 つのマイナースケールを比べる"></div>
+<p>実際の曲では、この 3 つを厳密に使い分けるというより、<strong>基本はナチュラルマイナーで、V7 を使う瞬間だけ 7 番目が半音上がる</strong>と考えれば十分です。</p>
+
+<h2>マイナーキーのコード</h2>
+<p>マイナーキーの主音を I として度数を振ると、主なコードは次のとおりです。メジャーキーと区別するため、半音低い度数には ♭ を付けて書きます。</p>
+<div data-mode="minor">
+<div class="tw"><table class="tbl"><thead><tr><th>機能</th><th>コード</th><th>備考</th></tr></thead><tbody>
+<tr><td class="tT">T　安定</td><td><button data-ch="Im"></button> <button data-ch="bIII"></button></td><td>Im が「家」。♭III は平行調のメジャーの I</td></tr>
+<tr><td class="tS">S　広がり</td><td><button data-ch="IVm"></button> <button data-ch="bVI"></button> <button data-ch="IIm7b5"></button></td><td>IIm7(♭5) → V7 → Im がマイナーのツーファイブワン</td></tr>
+<tr><td class="tD">D　緊張</td><td><button data-ch="V7"></button> <button data-ch="bVII"></button></td><td>V7 は 7 番目を半音上げた音を含む。♭VII は弱めの緊張</td></tr>
+</tbody></table></div>
+</div>
+<div data-w="fig" data-mode="minor" data-title="V を強くする：3 度の音を半音上げる" data-cap="R＝ルート。マイナーキーの V は、スケールの音だけで作るとマイナー（Vm）です。その 3 度（キーの 7 番目の音）を半音上げると V7 になり、上げた音が主音へ半音で上がって Im に着きます。">
+<i data-ch="Vm" data-lab="iv" data-play></i><i data-ch="V7" data-lab="iv" data-play></i><i data-ch="Im" data-lab="iv" data-play></i>
+</div>
+<div data-w="prog" data-mode="minor" data-title="マイナーキーの定番進行" data-legend data-bpm="96">
+<div data-v="Im IVm V7 Im" data-name="Im – IVm – V7 – Im">マイナーの T → S → D → T。</div>
+<div data-v="Im bVII bVI V7" data-name="Im – ♭VII – ♭VI – V7">ベースが 1 音ずつ下がる。スペイン風の情熱的な響き（アンダルシア終止）。</div>
+<div data-v="Im bVI bIII bVII" data-name="Im – ♭VI – ♭III – ♭VII">V7 を使わない、現代的でクールなループ。</div>
+<div data-v="IIm7b5 V7 Im %" data-name="IIm7(♭5) – V7 – Im">マイナーのツーファイブワン。</div>
+</div>
+
+<h2>メジャーの度数と読み替える</h2>
+<p>平行調どうしは同じ 7 音を使うので、マイナーキーのコードは、平行調のメジャーキーのコードとして書くこともできます。J-POP は 1 曲の中でメジャーとマイナーを行き来することが多いため、<strong>この教材では基本的にメジャーキー側の度数（VIm が中心）で統一</strong>しています。たとえば「小室進行 VIm – IV – V – I」は、マイナーキーとして見れば「Im – ♭VI – ♭VII – ♭III」です。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>マイナーキーで書くと</th><td class="m">Im</td><td class="m">IIm7(♭5)</td><td class="m">♭III</td><td class="m">IVm</td><td class="m">V7</td><td class="m">♭VI</td><td class="m">♭VII</td></tr></thead><tbody>
+<tr><th>メジャーキーで書くと</th><td class="m">VIm</td><td class="m">VIIm7(♭5)</td><td class="m">I</td><td class="m">IIm</td><td class="m">III7</td><td class="m">IV</td><td class="m">V</td></tr>
+</tbody></table></div>
+<p>この表から分かる大事なこと：第 11 章で最頻出だった <strong>III7 → VIm は、マイナーキーの V7 → Im そのもの</strong>です。メジャーキーの曲の中で III7 が鳴ると切なくなるのは、その瞬間だけ平行調のマイナーキーへ寄り道しているからです。</p>
+
+<h2>メジャーかマイナーか迷ったら</h2>
+<p>使う音が同じなので、キー C メジャーとキー A マイナーは楽譜の上では区別が付きにくいことがあります。判断の基準は<strong>「どのコードに着いたときに、一番落ち着くか」</strong>です。曲やセクションの最後が I（C）で終わっていればメジャー、VIm（Am）で終わっていればマイナーと考えます。III7（E7）がよく出てくるならマイナー寄りです。どちらとも取れる曲も多く、その場合はどちらで書いても構いません。</p>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>ナチュラルマイナーが基本。V7 を使うときだけ 7 番目を半音上げる（ハーモニックマイナー）。</li>
+<li>マイナーの主なコード：Im・IVm・V7、♭III・♭VI・♭VII。</li>
+<li>マイナーキーの V7 → Im ＝ メジャーキーで見た III7 → VIm。</li>
+<li>どちらのキーか迷ったら、一番落ち着くコードで判断する。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>A ナチュラルマイナー（白鍵だけ）と A ハーモニックマイナー（G を G♯ に）を弾き比べる。</li>
+<li>Am → Dm → E7 → Am を弾く。次に E7 を Em に替えて、帰る力が弱まることを確かめる。</li>
+<li>Am → G → F → E7 を、左手のベース（A・G・F・E）を先に弾いてからコードを付ける。</li></ol></div>
+</section>
+
+<section class="view" id="c13" hidden>
+<p class="lead">耳コピは、特別な耳を持つ人だけの技術ではありません。「聞き取る」作業と「理論で候補を絞る」作業の組み合わせです。ここまでの知識があれば、候補はすでにかなり絞れます。順番を決めて進めれば、誰でもできます。</p>
+<ul class="can"><li>曲のキーを見つけられる</li><li>ベース → コード → メロディの順に聞き取れる</li><li>合わないコードに出会ったとき、何を疑えばよいか分かる</li></ul>
+
+<h2>絶対音感は要りません</h2>
+<p>「鳴った音の名前がそのまま分かる」絶対音感は、耳コピに必須ではありません。必要なのは、<strong>キーを基準にして、音がその中の何番目かを聞き取る力</strong>（相対音感）です。これは大人になってからでも練習で伸びます。第 5 章の「度数の聞き分け」がその練習です。</p>
+<p>もう 1 つの味方が理論です。たとえばキーが C メジャーと分かれば、鳴っているコードは 7 割がた C・Dm・Em・F・G・Am のどれかで、ベースの音が分かれば候補は 1〜2 個に絞れます。<strong>すべての音を聞き取る必要はなく、少ない手がかりから当てて、弾いて確かめればよい</strong>のです。</p>
+
+<h2>全体の流れ</h2>
+<p>低い方から順に固めていきます。ベースがコードの土台になり、コードがメロディの土台になっているので、この順が最も迷いません。</p>
+<ol class="flow">
+<li><b>準備する</b><span>音源、鍵盤、メモ。再生速度を落とせて、同じ所を繰り返せるプレイヤーを用意します（YouTube は設定から 0.5 倍・0.75 倍にできます。速度を変えても音の高さは変わりません）。一度に扱うのは 4〜8 小節、まずはサビだけにします。</span></li>
+<li><b>キーを見つける</b><span>曲を流しながら、いちばん落ち着く音（主音）を鼻歌で探し、鍵盤で同じ音を探します。その音からメジャースケールを弾いて、曲と合うか確かめます。</span></li>
+<li><b>ベースを拾う</b><span>コードが変わる瞬間（たいてい小節の頭）の一番低い音を拾い、度数でメモします。例：「1 – 5 – 6 – 4」。</span></li>
+<li><b>コードを決める</b><span>ベースの度数から、ダイアトニックコードを第一候補として当てはめます。原曲と一緒に弾いて、合わない所だけ別の候補を試します。</span></li>
+<li><b>メロディを拾う</b><span>先に歌えるようにしてから、鍵盤で探します。フレーズの最初の音と、長く伸びる音から決めていくと速く進みます。</span></li>
+<li><b>構成を整理して、確かめる</b><span>A メロ・B メロ・サビの区切りを書き、同じ進行の繰り返しを見つけます。最後に原曲と一緒に通して弾き、濁る所だけ直します。</span></li>
+</ol>
+
+<h2>手順 2：キーを見つける</h2>
+<p>キーが分かれば、使われる音とコードの候補が決まるので、最初に確定させます。方法は 3 つあり、組み合わせて使います。</p>
+<ul>
+<li><strong>落ち着く音を探す。</strong>サビの終わりや曲の最後で音源を止め、「ここで終わるならこの音」と感じる音を声に出します。それが主音です。鍵盤で同じ高さを探します。</li>
+<li><strong>スケールを当てる。</strong>見つけた音からメジャースケールを弾き、曲の途中で流れるメロディと同じ音でできているか確かめます。1〜2 音ずれるなら、五度圏の隣のキーを試します。</li>
+<li><strong>最後のコードを聞く。</strong>曲の最後のコードは、ほとんどの場合そのキーの I（マイナーなら Im）です。</li>
+</ul>
+<div data-w="fig" data-title="見つけた主音から、メジャースケールを当てる" data-cap="数字は度数です。主音（青）から「全全半全全全半」で 7 音を押さえ、曲のメロディがこの鍵盤だけでできているかを確かめます。右上のキーを変えると、そのキーで使う鍵盤が出ます。">
+<i data-n="2 3 4 5 6 7" data-c="sc" data-n2="1 1'" data-c2="t" data-lab="deg" data-t="キー {key} で使う 7 音" data-play data-arp="only"></i>
+</div>
+<p>明るく終わればメジャー、暗く終わればその平行調のマイナーです（第 12 章）。どちらか迷うときは、メジャー側で書いておけば困りません。</p>
+
+<h2>手順 3：ベースを拾う</h2>
+<p>ベースは音が低くて聞き取りにくいので、工夫します。</p>
+<ul>
+<li>イヤホンかヘッドホンで聞く（スマホやノート PC のスピーカーは低音が出ません）。</li>
+<li>聞こえた低音を、<strong>自分の声で 1 オクターブ上で歌ってから</strong>鍵盤で探す。歌える音は探せます。</li>
+<li>全部の音を拾わなくてよい。<strong>コードが変わる瞬間の音だけ</strong>拾えば足ります。ベースが細かく動いていても、小節の頭の音がたいていルートです。</li>
+<li>どうしても聞こえないときは、ボーカルやベースを分けて再生できるアプリ（Moises など）を補助に使います。</li>
+</ul>
+
+<h2>手順 4：ベースの度数からコードを決める</h2>
+<p>ベースの音が分かれば、コードの候補は下の表のように絞れます。第一候補を弾いてみて、合わなければ第二候補を試します。表のコードは押すと鳴ります。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>ベースの度数</th><th>第一候補</th><th>第二候補</th><th>見分け方</th></tr></thead><tbody>
+<tr><td class="m">1</td><td><button data-ch="I"></button></td><td><button data-ch="IV/I"></button> <button data-ch="VIm/I"></button></td><td>ほぼ I。ベースが 1 のまま上だけ動くならペダル</td></tr>
+<tr><td class="m">2</td><td><button data-ch="IIm"></button></td><td><button data-ch="V/II"></button> <button data-ch="II7"></button></td><td>明るく聞こえて次が V なら II7</td></tr>
+<tr><td class="m">3</td><td><button data-ch="I/III"></button></td><td><button data-ch="IIIm"></button> <button data-ch="III7"></button></td><td>前後のベースが 4 や 2 で階段なら I/III。次が VIm で強く引っぱるなら III7</td></tr>
+<tr><td class="m">4</td><td><button data-ch="IV"></button></td><td><button data-ch="IIm/IV"></button> <button data-ch="IVm"></button></td><td>急に切なくなったら IVm</td></tr>
+<tr><td class="m">5</td><td><button data-ch="V"></button></td><td><button data-ch="I/V"></button> <button data-ch="IV/V"></button></td><td>緊張が弱く柔らかいなら IV/V。落ち着いていれば I/V</td></tr>
+<tr><td class="m">6</td><td><button data-ch="VIm"></button></td><td><button data-ch="IV/VI"></button> <button data-ch="VI7"></button></td><td>暗くなければ IV/VI。次が IIm で明るければ VI7</td></tr>
+<tr><td class="m">7</td><td><button data-ch="V/VII"></button></td><td><button data-ch="VIIm7b5"></button></td><td>ほぼ V/VII。ベースが 1 → 7 → 6 と下がる途中に出る</td></tr>
+<tr><td class="m">♯1・♯4・♯5</td><td><button data-ch="#Idim"></button> <button data-ch="#IVdim"></button> <button data-ch="#Vdim"></button></td><td><button data-ch="VI7/#I"></button> <button data-ch="III7/#V"></button></td><td>ベースが半音で上がる途中。ディミニッシュか、セカンダリードミナントの転回</td></tr>
+<tr><td class="m">♭7・♭6</td><td><button data-ch="bVII"></button> <button data-ch="bVI"></button></td><td><button data-ch="IVm/bVI"></button></td><td>同主調からの借用</td></tr>
+</tbody></table></div>
+<div data-w="fig" data-title="同じベースでも、右手のコードで響きが変わる" data-cap="うすい色が左手のベース、濃い色が右手のコードです。1・2 枚目はどちらもベースが 3、3・4 枚目はどちらもベースが 5。ベースを拾ったら、右手で候補を順に弾いて原曲と比べます。">
+<i data-ch="I/III" data-t="ベースが 3：{ch:I/III}" data-play></i>
+<i data-ch="IIIm" data-lh data-t="ベースが 3：{ch:IIIm}" data-play></i>
+<i data-ch="V" data-lh data-t="ベースが 5：{ch:V}" data-play></i>
+<i data-ch="I/V" data-t="ベースが 5：{ch:I/V}" data-play></i>
+</div>
+<p>コードがメジャーかマイナーか迷ったら、<strong>右手で両方を弾いて原曲と比べます</strong>。3 度の音が半音違うだけなので、合わない方ははっきり濁ります。</p>
+<div class="box"><span class="bt">最初は三和音だけで</span><p>セブンスやテンションまで聞き取ろうとしないでください。まず三和音で 1 曲通し、後から「ここは M7 の方が近い」と足していけば十分です。原曲どおりの音を完全に再現することより、<strong>自分で弾いて同じ曲に聞こえること</strong>を先に目指します。</p></div>
+
+<h2>手順 5：メロディを拾う</h2>
+<ul>
+<li><strong>歌えるまで聞く。</strong>歌えないフレーズは鍵盤でも探せません。短く区切って、口ずさめるようにします。</li>
+<li><strong>度数で聞く。</strong>フレーズの最初の音と最後の音が、主音から見て何番目かを考えます。フレーズの終わりは 1・3・5 のどれかであることが多いです。</li>
+<li><strong>隣へ動いているか、跳んでいるかを聞く。</strong>メロディの動きの大半は隣の音（2 度）です。跳んだ所だけ、何度跳んだかを確かめます（第 3 章の音程）。</li>
+<li><strong>コードを手がかりにする。</strong>強拍や長い音は、そのとき鳴っているコードの音であることが多いので、迷ったらコードの 3 音から試します。</li>
+</ul>
+
+<h2>詰まったときの確認表</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>症状</th><th>試すこと</th></tr></thead><tbody>
+<tr><td>どのダイアトニックコードも合わない</td><td>第 11 章の早見表（セカンダリードミナント、IVm、ディミニッシュ）を順に試す</td></tr>
+<tr><td>ベースは合っているのに上が濁る</td><td>分数コードを疑う。ベースの音を 3 度や 5 度として含むコードを試す</td></tr>
+<tr><td>途中から全部ずれる</td><td>転調している。その場所で主音を探し直す</td></tr>
+<tr><td>速くて追えない</td><td>0.5 倍速にして、2 小節だけをループする</td></tr>
+<tr><td>コードの変わり目が分からない</td><td>ベースだけを聞いて、音が変わった瞬間に手を叩く。拍を数えて何拍目かを書く</td></tr>
+</tbody></table></div>
+<p>コード譜サイトや、自動でコードを解析するアプリは、<strong>答え合わせ</strong>として使うと効果的です。先に自分で取ってから見比べると、どこを聞き違えたかが分かり、次に活きます。ただし自動解析は分数コードやキーの外のコードをよく間違えるので、最後は自分の耳で確かめます。</p>
+
+<h2>題材の選び方</h2>
+<ol><li><strong>童謡・唱歌</strong>：メロディが短く、コードは I・IV・V だけ。まずここで手順を一通り体験します。</li><li><strong>定番進行のループでできた曲のサビ</strong>：4 小節取れれば、ほぼ 1 曲分になります。</li><li><strong>好きな曲の 1 コーラス</strong>：A メロ・B メロ・サビ。キーの外のコードが出てきたら、第 11 章の表に戻ります。</li></ol>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>順番は、キー → ベース → コード → メロディ。低い方から固める。</li>
+<li>ベースの度数が分かれば、コードの候補は 1〜2 個。弾いて確かめる。</li>
+<li>合わなければ、分数コード、キーの外のコード、転調の順に疑う。</li>
+<li>まず三和音で通す。細部は後から。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>知っている童謡を 1 曲、何も見ずにキー C でメロディを探し、I・IV・V だけで左手を付ける。</li>
+<li>好きな曲のサビを流しながら、主音を鼻歌で探して鍵盤で確かめる。5 曲やる。キーを当てるだけで構いません。</li>
+<li>同じ曲のサビで、小節の頭のベースを 4 つ拾い、度数で書く。上の表からコードを当てはめて、原曲と一緒に弾く。</li></ol></div>
+</section>
+
+<section class="view" id="c14" hidden>
+<p class="lead">耳コピに必要な聞き取りを、5 つの種目に分けて練習します。筋トレと同じで、短時間を毎日続けるのが最も効きます。1 日 5〜10 分で十分です。</p>
+<ul class="can"><li>カデンツのあとの 1 音が、キーの何番目か分かる</li><li>4 コードの進行を、ベースを頼りに当てられる</li><li>短いメロディを聞いて鍵盤で再現できる</li></ul>
+
+<div class="box pre">種目ごとに使う章：度数とメロディ＝<a href="#/why/c05">第 5 章</a>、音程＝<a href="#/why/c03">第 3 章</a>、コードの種類＝<a href="#/why/c06">第 6 章</a>（セブンスは<a href="#/why/c09">第 9 章</a>）、コード進行＝<a href="#/why/c07">第 7 章</a>。まだ学んでいない種目は飛ばして、後から戻ってください。</div>
+<h2>なぜ「カデンツのあとに 1 音」なのか</h2>
+<p>「度数」と「メロディ」の種目では、問題の前に必ず I – IV – V – I が鳴ります。これは、先にキーを耳に入れてから音を聞くためです。実際の曲でも、音は必ずキーの中で鳴っています。単独の音の高さを当てる練習より、<strong>キーの中での役割を聞く練習</strong>の方が、そのまま耳コピに使えます。この方法は機能的な耳の訓練（functional ear training）と呼ばれ、大学の聴音の教科書でも採られています（<a href="#/why/ref">参考資料</a>）。</p>
+
+<div data-w="eartrain" data-title="耳トレーナー（5 種目）"></div>
+
+<h2>種目と進め方</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>種目</th><th>何に効くか</th><th>進め方</th></tr></thead><tbody>
+<tr><td><b>度数</b></td><td>メロディとベースを度数で聞く土台。最重要</td><td>「1・3・5」で 9 割取れたら「1〜5」、次に「7 音ぜんぶ」へ。答えたあとの「主音へ戻る動き」も一緒に覚える</td></tr>
+<tr><td><b>音程</b></td><td>メロディが跳んだ所を聞き取る</td><td>4 種類から。迷ったら自分で歌ってみる</td></tr>
+<tr><td><b>コードの種類</b></td><td>メジャーかマイナーかの判断</td><td>明るいか暗いかだけに集中する</td></tr>
+<tr><td><b>コード進行</b></td><td>耳コピの手順 3・4 そのもの</td><td>「ベースだけ聞く」を先に押して度数を取り、それからコードを当てる</td></tr>
+<tr><td><b>メロディ</b></td><td>耳コピの手順 5 そのもの</td><td>聞いたら歌い、手元のピアノで音を探してから、度数で答える。「最初の音を見る」は遠慮なく使う</td></tr>
+</tbody></table></div>
+<div class="box"><span class="bt">コツ</span><ul>
+<li><strong>答える前に歌う。</strong>聞こえた音を声に出し、そこから主音まで「ソ・ファ・ミ・レ・ド」のように歌って下りてみると、何番目かが分かります。</li>
+<li><strong>間違えた音の「感じ」を言葉にする。</strong>「4 は落ち着かなくて下に行きたい」「6 は少し切ない」のように、自分の言葉でラベルを付けると定着します。</li>
+<li><strong>キーを固定して始める。</strong>最初は C のまま。安定して当たるようになってから「キーを毎回変える」に進みます。</li>
+<li>正解率が 8 割を超えたら次の難しさへ。5 割を切るなら 1 つ戻します。</li></ul></div>
+
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>I – IV – V – I を弾いてから、目を閉じてスケールの音を 1 つ弾き、何番目かを当てる。目を開けて確かめる。</li>
+<li>鼻歌で 3 音のフレーズを作り、それを鍵盤で探す。自分の頭の中の音を取るのも耳コピです。</li>
+<li>テレビやお店で流れている曲を聞いて、「今のコードは明るい・暗い」「ベースが下がった・上がった」だけを当てる習慣を付ける。</li></ol></div>
+</section>
+
+<section class="view" id="c15" hidden>
+<p class="lead">コード進行が分かっていれば、楽譜がなくても伴奏は弾けます。伴奏は「どのコードを」「どんなリズムで」「どの音域で」鳴らすかの組み合わせです。リズムの型をいくつか持っておけば、どんな曲にも当てはめられます。</p>
+<ul class="can"><li>コード譜を見て、止まらずに両手で伴奏できる</li><li>12 種類の伴奏パターンを弾き分けられる</li><li>曲調やセクションに合わせてパターンを選べる</li></ul>
+
+<h2>両手の役割分担</h2>
+<p>伴奏には 2 つの場面があり、手の役割が変わります。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>場面</th><th>左手</th><th>右手</th></tr></thead><tbody>
+<tr><td><b>歌や他の楽器の伴奏</b>（弾き語りなど）</td><td>ベース（ルート）</td><td>コード（和音）</td></tr>
+<tr><td><b>ピアノ 1 台でメロディも弾く</b>（ソロピアノ）</td><td>ベース＋コード</td><td>メロディ（＋下に和音）</td></tr>
+</tbody></table></div>
+<p>この章は 1 つ目の場面を扱います。2 つ目は<a href="#/why/c17">第 17 章</a>です。どちらの場面でも、第 8 章の原則「低い音域は広く、真ん中で和音を詰める」は同じです。</p>
+
+<h2>コード譜の読み方</h2>
+<p>コード譜は、小節を縦線で区切ってコード名を並べたものです。</p>
+<p class="out">| C | Am | F  G | C |</p>
+<ul><li>1 つの小節にコードが 1 つなら、その小節（4 拍）ずっとそのコード。</li><li>2 つ書いてあれば、2 拍ずつ。</li><li><span class="m">C/E</span> は分数コード（右手 C、左手 E）。<span class="m">N.C.</span> はコードなし（伴奏を休む）。</li></ul>
+
+<h2>左手の基本形</h2>
+<p>左手の最も基本的な形は 4 つです。上から順に、音が厚く・動きが多くなります。</p>
+<ul><li><strong>ルート 1 音</strong>。最も軽い。</li><li><strong>オクターブ</strong>（ルートとその 1 オクターブ上）。低音に芯が出ます。</li><li><strong>ルート＋5 度</strong>。力強く、濁りません。</li><li><strong>ルート・5 度・オクターブ（1-5-8）</strong>、または <strong>ルート・5 度・10 度（1-5-10）</strong>を順に弾く。10 度は 3 度の 1 オクターブ上で、広く豊かに響きます。</li></ul>
+<div data-w="fig" data-title="左手の基本形（いまのキーの I）" data-cap="数字は、ルートを 1 として数えた度数です（8＝1 オクターブ上、10＝3 度の 1 オクターブ上）。1-5-8 と 1-5-10 は同時には押さえず、下から順に弾きます。手が届かなければ、ペダルで音を伸ばして手を移します。">
+<i data-n="1," data-c="sc" data-labs="1" data-t="ルート 1 音" data-play></i>
+<i data-n="1,, 1," data-c="sc" data-labs="1,8" data-t="オクターブ" data-play></i>
+<i data-n="1, 5," data-c="sc" data-labs="1,5" data-t="ルート＋5 度" data-play></i>
+<i data-n="1, 5, 1" data-c="sc" data-labs="1,5,8" data-t="1-5-8" data-play data-arp="only"></i>
+<i data-n="1, 5, 3" data-c="sc" data-labs="1,5,10" data-t="1-5-10" data-play data-arp="only"></i>
+</div>
+
+<h2>12 の伴奏パターン</h2>
+<p>パターンを選んで再生し、下の図の上段（ピアノロール）で両手の動きを、下段の鍵盤で手の形を見てください。ピアノロールは横が時間、縦が音の高さです。鍵盤はコードが変わるたびに切り替わるので、止めてから 1 つずつ手元のピアノで押さえてみてください。コード進行とテンポも変えられます。</p>
+<div data-w="patterns" data-title="伴奏パターンを見て・聞いて・比べる"></div>
+
+<h2>パターンの選び方</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>曲調</th><th>向くパターン</th></tr></thead><tbody>
+<tr><td>ゆっくりしたバラード</td><td>白玉、左手アルペジオ、1-5-10 を伸ばす、右手アルペジオ</td></tr>
+<tr><td>ミドルテンポのポップス</td><td>4 分刻み、8 分刻み、3-3-2</td></tr>
+<tr><td>速い・元気な曲</td><td>8 分刻み、裏打ち、左手オクターブ 8 分</td></tr>
+<tr><td>童謡・行進曲・古いポップス</td><td>ブン・チャ、アルベルティ・バス</td></tr>
+<tr><td>3 拍子の曲</td><td>ワルツ</td></tr>
+</tbody></table></div>
+<p><strong>1 曲の中で、セクションごとに密度を変える</strong>と、同じコード進行でも展開が生まれます。典型的な組み立ては次のとおりです。</p>
+<p class="out">A メロ：白玉（静か）　→　B メロ：4 分刻み（動き出す）　→　サビ：8 分刻み（一番にぎやか）</p>
+
+<h2>小さな工夫</h2>
+<ul>
+<li><strong>つなぎ（フィル）</strong>：小節の最後の 1 拍で、左手が次のコードのルートへ向かって 1〜2 音歩く（例：C から F へ行く前に、C・D・E と上る）。セクションの変わり目に入れると自然です。</li>
+<li><strong>ペダル</strong>：右のペダルを踏むと音が伸びてつながります。<strong>コードが変わるたびに踏み替える</strong>のが原則です。踏みっぱなしにすると前のコードの音が残って濁ります。</li>
+<li><strong>強弱</strong>：右手の和音は歌より小さく。左手のベースは 1 拍目を少し強く。</li>
+</ul>
+
+<div class="box"><span class="bt">止まらないことが最優先</span><p>伴奏で最も大事なのは、間違えないことではなく、<strong>拍を止めないこと</strong>です。コードが分からなくなったら、左手のルートだけでも拍どおりに弾き続けます。右手を間違えても、ベースとリズムが合っていれば音楽は続きます。</p></div>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>伴奏＝コード × リズムの型 × 音域。左手がベース、右手が和音。</li>
+<li>型は少数でよい。まず白玉 → 4 分刻み → 8 分刻み → 左手アルペジオの 4 つ。</li>
+<li>セクションごとに密度を変えると展開が出る。</li>
+<li>止まらないことが最優先。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>I – VIm – IV – V（キー C）を、白玉 → 4 分刻み → 8 分刻み → 左手アルペジオの順に、各 4 周ずつ止まらずに弾く。メトロノームを BPM 80 で。</li>
+<li>同じ進行で「A メロ＝白玉 4 小節 → サビ＝8 分刻み 4 小節」とつなげて弾く。</li>
+<li>好きな曲のコード譜を検索し、白玉だけで最後まで通す。通せたら、サビだけ 8 分刻みに替える。</li></ol></div>
+</section>
+
+<section class="view" id="c16" hidden>
+<p class="lead">メロディだけ知っている曲に、その場でコードを付ける方法です。鼻歌で作ったメロディに伴奏を付けるのも同じ手順なので、作曲にも直結します。原理は 1 つだけです。</p>
+<ul class="can"><li>メロディの強拍の音から、合うコードの候補を挙げられる</li><li>I・IV・V だけで、どんなメロディにも伴奏を付けられる</li><li>代理コードやセブンスで、付けたコードの色を変えられる</li></ul>
+
+<h2>原理：強拍のメロディ音を含むコードを選ぶ</h2>
+<p>メロディとコードが合って聞こえるのは、<strong>目立つメロディ音が、そのとき鳴っているコードの構成音になっている</strong>ときです。目立つ音とは、強拍（1・3 拍目）にある音と、長く伸びる音です。弱拍の短い音は「通り道」なので、コードの音でなくても気になりません。</p>
+<p>スケールのどの音も、ダイアトニックコード 3 つに含まれています。つまり、メロディ音 1 つにつき、候補は 3 つあります。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>メロディの度数</th><th>いまのキーでの音</th><th>その音を含むコード（左ほどよく使う）</th></tr></thead><tbody>
+<tr><td class="m">1</td><td class="m" data-k="d:1"></td><td><button data-ch="I"></button> <button data-ch="IV"></button> <button data-ch="VIm"></button></td></tr>
+<tr><td class="m">2</td><td class="m" data-k="d:2"></td><td><button data-ch="V"></button> <button data-ch="IIm"></button></td></tr>
+<tr><td class="m">3</td><td class="m" data-k="d:3"></td><td><button data-ch="I"></button> <button data-ch="VIm"></button> <button data-ch="IIIm"></button></td></tr>
+<tr><td class="m">4</td><td class="m" data-k="d:4"></td><td><button data-ch="IV"></button> <button data-ch="IIm"></button> <button data-ch="V7"></button></td></tr>
+<tr><td class="m">5</td><td class="m" data-k="d:5"></td><td><button data-ch="I"></button> <button data-ch="V"></button> <button data-ch="IIIm"></button></td></tr>
+<tr><td class="m">6</td><td class="m" data-k="d:6"></td><td><button data-ch="IV"></button> <button data-ch="VIm"></button> <button data-ch="IIm"></button></td></tr>
+<tr><td class="m">7</td><td class="m" data-k="d:7"></td><td><button data-ch="V"></button> <button data-ch="IIIm"></button></td></tr>
+</tbody></table></div>
+<div data-w="fig" data-title="例：メロディが 3 のとき、候補は 3 つ" data-cap="数字はキーの度数です。一番上の濃い灰色がメロディの 3、青がその下に置いたコードの残りの 2 音。3 つのコードはどれも 3 を含むので、メロディの 3 に付けられます。同じメロディ音でも、下に置くコードで色合いが変わることを ▶ で聞き比べてください。">
+<i data-n="5, 1" data-c="t" data-n2="3" data-c2="mel" data-lab="deg" data-t="{ch:I}（1・3・5）" data-play></i>
+<i data-n="6, 1" data-c="t" data-n2="3" data-c2="mel" data-lab="deg" data-t="{ch:VIm}（6・1・3）" data-play></i>
+<i data-n="5, 7," data-c="t" data-n2="3" data-c2="mel" data-lab="deg" data-t="{ch:IIIm}（3・5・7）" data-play></i>
+</div>
+
+<h2>手順</h2>
+<ol class="flow">
+<li><b>キーを決め、メロディを度数で把握する</b><span>第 13 章の手順 2 と同じです。</span></li>
+<li><b>小節ごとに、強拍と長い音を拾う</b><span>1 小節にコード 1 つを基本にします。その小節の 1 拍目・3 拍目の音を見ます。</span></li>
+<li><b>まず I・IV・V の 3 つだけで付ける</b><span>目安：1・3・5 が中心なら I、4・6 が中心なら IV、2・7 が中心なら V。5 は I にも V にも入るので、前後の流れで決めます。</span></li>
+<li><b>終わり方を整える</b><span>フレーズの最後は I。その直前は V（全終止）にすると、はっきり終わります。途中の区切りは V で止める（半終止）と、続きが欲しくなります。</span></li>
+<li><b>代理コードに入れ替えて色を付ける</b><span>I が続く所を VIm や IIIm に、IV を IIm に。入れ替えたら、強拍のメロディ音がまだコードに含まれているか確かめます。</span></li>
+<li><b>仕上げ</b><span>セブンスを足す、ベースが階段になるよう分数コードにする、第 11 章の手口を 1 つ入れる。</span></li>
+</ol>
+
+<h2>やってみる：8 小節のメロディにコードを付ける</h2>
+<p>下は練習用の 8 小節のメロディです。上のボタンで 3 段階の付け方を聞き比べたあと、小節ごとのコードを自分で選び直してみてください。強拍のメロディ音がコードに含まれているかどうかが、色と数で表示されます。</p>
+<div data-w="harmonize" data-title="コード付けの実験台"></div>
+<p>「わざと合わないコード」を選ぶと、強拍でコード外の音やぶつかる音が増え、伴奏とメロディが別々の曲のように聞こえます。逆に言えば、<strong>強拍さえコードの音に合っていれば、選び方はかなり自由</strong>です。同じメロディに何通りものコードが付けられます。これを付け替えることを<strong>リハーモナイズ</strong>と呼びます。</p>
+
+<h2>コードを変える速さ</h2>
+<p>コードが変わる頻度を<strong>ハーモニックリズム</strong>と呼びます。1 小節に 1 つが基本で、落ち着いて聞こえます。2 拍ごとに変えると動きが出て、サビ前のように盛り上げたい所に向きます。逆に 2 小節同じコードを続けると、広く静かな感じになります。迷ったら 1 小節 1 つから始めてください。</p>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>強拍と長い音が、コードの構成音になるように選ぶ。</li>
+<li>まず I・IV・V だけ。1・3・5 → I、4・6 → IV、2・7 → V が目安。</li>
+<li>終わりは V → I。そのあと代理コードで色を変える。</li>
+<li>強拍が合っていれば、コードの付け方は 1 通りではない。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>きらきら星（1 1 5 5 6 6 5 ／ 4 4 3 3 2 2 1）に、I・IV・V だけでコードを付ける。右手メロディ、左手はルートだけ。</li>
+<li>同じ曲で、I を 1 か所 VIm に、IV を 1 か所 IIm に替えて弾き比べる。</li>
+<li>鼻歌で 4 小節のメロディを作り、鍵盤で音を探してから、この章の手順でコードを付ける。</li></ol></div>
+</section>
+
+<section class="view" id="c17" hidden>
+<p class="lead">メロディとコードが分かっている曲を、ピアノ 1 台で「1 曲」として成立させる方法です。考え方は、音を 3 つの層に分けて、両手に割り振ることです。</p>
+<ul class="can"><li>メロディ・和音・ベースの 3 層を両手に割り振れる</li><li>メロディの切れ目を埋める合いの手が入れられる</li><li>イントロとエンディングを付けて、曲の形にできる</li></ul>
+
+<h2>3 つの層</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>層</th><th>音域</th><th>担当</th><th>役割</th></tr></thead><tbody>
+<tr><td><b>メロディ</b></td><td>一番上</td><td>右手の小指側（4・5 の指）</td><td>主役。一番大きく、はっきり</td></tr>
+<tr><td><b>和音（内声）</b></td><td>真ん中</td><td>右手の親指側、または左手の上の方</td><td>響きを満たす。小さく</td></tr>
+<tr><td><b>ベース</b></td><td>一番下</td><td>左手の小指側</td><td>土台とリズム</td></tr>
+</tbody></table></div>
+<div data-w="fig" data-title="3 つの層を鍵盤で見る（コードは I、メロディが 5 のとき）" data-cap="うすい色が左手（ルート・5 度・10 度を下から順に）、青が右手の親指側で足すコードの音、濃い灰色（♪）が右手の小指側で弾くメロディです。">
+<i data-n="1,, 5,, 3," data-c="sc" data-n2="1 3" data-c2="t" data-n3="5" data-c3="mel" data-labs="1,5,10,,,♪" data-t="左手：1-5-10　／　右手：コードの音 2 つ ＋ メロディ" data-play data-arp></i>
+</div>
+<p>下の例で、層を 1 つずつ足していく過程を聞いてください。メロディは同じです。</p>
+<div data-w="roll" data-legend data-bpm="92" data-prog="I VIm IV V" data-title="層を足していく">
+<div data-v data-name="1. メロディ＋ベース" data-style="bass" data-mel="3 5 5:2 6 1' 1':2 6 4:.5 6:.5 1':2 7 2' 5:2">これだけでも曲として成立します。最初はここからで構いません。</div>
+<div data-v data-name="2. 左手をアルペジオに" data-style="arpL" data-mel="3 5 5:2 6 1' 1':2 6 4:.5 6:.5 1':2 7 2' 5:2">左手が動くことで、メロディが伸びている間も音楽が流れます。</div>
+<div data-v data-name="3. メロディの切れ目を埋める" data-style="open" data-mel="3 5 5 1':.5 3':.5 6 1' 1' 3':.5 1':.5 6 4:.5 6:.5 1' 6:.5 4:.5 7 2' 5 7:.5 2':.5">メロディが長く伸びる所に、コードの音で短い合いの手を入れています。</div>
+</div>
+
+<h2>右手：メロディを一番上にして、下に和音を足す</h2>
+<p>右手でメロディを弾きながら、その<strong>下に</strong>コードの音を 1〜2 個足すと、片手で「メロディ＋和音」になります。決まりは 2 つです。</p>
+<ul><li><strong>メロディより上に音を置かない</strong>。一番上の音がメロディとして聞こえるからです。</li><li><strong>足すのは強拍や長い音の所だけ</strong>。すべての音に和音を付けると重くなり、メロディが埋もれます。</li></ul>
+<p>足す音は、メロディのすぐ下にあるコードの音です。たとえばコードが C でメロディが G なら、下に E と C を足して C・E・G。メロディが E なら、下に C と G を足して G・C・E。メロディの音によって、和音の並び（転回形）が自動的に決まります。</p>
+<div data-w="fig" data-title="メロディを一番上にして、すぐ下にコードの音を足す（コードは I）" data-cap="濃い灰色がメロディ、青が下に足したコードの音です。メロディの音が変わると、足す 2 音も変わり、転回形が自動的に決まります。">
+<i data-n="1 3" data-c="t" data-n2="5" data-c2="mel" data-t="メロディが 5（{d:5}）" data-play></i>
+<i data-n="5, 1" data-c="t" data-n2="3" data-c2="mel" data-t="メロディが 3（{d:3}）" data-play></i>
+<i data-n="3 5" data-c="t" data-n2="1'" data-c2="mel" data-t="メロディが 1（{d:1}）" data-play></i>
+</div>
+
+<h2>左手：ベースと和音を 1 人で受け持つ</h2>
+<p>右手がメロディで忙しいぶん、左手がベースと和音の両方を担当します。第 15 章のパターンのうち、左手だけで完結するものを使います。</p>
+<ul><li><strong>左手アルペジオ（1-5-8-10）</strong>・<strong>1-5-10 を伸ばす</strong>：バラード向き。最もよく使います。</li><li><strong>ブン・チャ</strong>：低いベースのあと、手を上に移して和音。明るい曲向き。</li><li><strong>アルベルティ・バス</strong>：クラシック風。</li><li><strong>3-3-2</strong>：リズミカルな曲向き。</li></ul>
+
+<h2>合いの手：メロディの切れ目を埋める</h2>
+<p>歌のメロディには、息継ぎや長く伸ばす所があります。ピアノ 1 台だとその間が空いてしまうので、短いフレーズで埋めます。これを<strong>合いの手</strong>（フィルイン、オブリガート）と呼びます。</p>
+<ul><li>材料は<strong>そのとき鳴っているコードの音</strong>。下から上へばらして弾く（アルペジオ）のが最も簡単です。</li><li><strong>メロディが動いている所には入れない</strong>。主役の邪魔をしないことが第一です。</li><li>次のフレーズの最初の音へ向かって、スケールを駆け上がる・駆け下りるのも定番です。</li></ul>
+
+<h2>イントロとエンディングの型</h2>
+<div data-w="prog" data-title="そのまま使える型" data-bpm="88" data-style="arpR">
+<div data-v="IV V IIIm VIm IV V I %" data-name="イントロ：サビの進行を使う">サビのコード進行をそのまま 4〜8 小節。メロディは弾かないか、サビの最後の一節だけ弾きます。最も失敗がありません。</div>
+<div data-v="I IV I V" data-name="イントロ：短く 4 小節">最後を V で止めて（半終止）、歌い出しを待ちます。</div>
+<div data-v="IV IVm I %" data-name="エンディング：IV – IVm – I">切なく静かに終わる定番。最後はだんだん遅く、弱く。</div>
+<div data-v="bVI bVII I %" data-name="エンディング：♭VI – ♭VII – I">明るく力強く終わります。</div>
+<div data-v="IIm7 V7 Iadd9 %" data-name="エンディング：最後を add9 に">最後の I に 9 度を足すと、余韻が残ります。右手を高い音域へ。</div>
+</div>
+
+<h2>展開を作る：音域・密度・強弱</h2>
+<p>同じメロディとコードを繰り返すだけでは単調になります。ピアノ 1 台で曲に起伏を付ける手段は 3 つです。</p>
+<div class="tw"><table class="tbl"><thead><tr><th></th><th>静かな所（A メロ、出だし）</th><th>盛り上がる所（サビ、最後）</th></tr></thead><tbody>
+<tr><td><b>音域</b></td><td>真ん中に集める</td><td>左手は低く、右手は高く、広げる。メロディをオクターブで重ねる</td></tr>
+<tr><td><b>密度</b></td><td>左手は白玉かゆっくりしたアルペジオ。右手は単音</td><td>左手は細かく動く。右手は和音を足す</td></tr>
+<tr><td><b>強弱</b></td><td>弱く</td><td>強く</td></tr>
+</tbody></table></div>
+<p>「最後のサビの直前で一度音を減らし、静かにしてから一気に広げる」（落ちサビ）は、ピアノ 1 台でも非常に効果があります。</p>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>音を 3 層（メロディ・和音・ベース）に分けて考える。</li>
+<li>右手はメロディを一番上に、下にコードの音を足す。左手はベースと和音。</li>
+<li>メロディの切れ目に、コードの音で合いの手を入れる。</li>
+<li>イントロはサビの進行、エンディングは IV – IVm – I が定番。</li>
+<li>音域・密度・強弱で展開を作る。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>きらきら星を、右手メロディ・左手ルート（白玉）で弾く。次に左手を 1-5-8 のアルペジオに替える。</li>
+<li>同じ曲で、各小節の 1 拍目だけ、右手のメロディの下にコードの音を 1 つ足す。</li>
+<li>「5」で伸ばす所（1 1 5 5 6 6 <u>5</u>）に、右手か左手でコードの音のアルペジオを入れる。</li>
+<li>4 小節のイントロ（I – IV – I – V）と、エンディング（IV – IVm – I）を付けて、1 曲として通す。</li></ol></div>
+</section>
+
+<section class="view" id="c18" hidden>
+<p class="lead">即興演奏は、でたらめに弾くことではありません。「いま鳴っているコードに合う音」を知っていて、その中から選んでリズムを付けることです。合う音の範囲さえ分かっていれば、間違った音はほとんど出ません。</p>
+<ul class="can"><li>コードの上で「安全な音」「つなぎの音」「ぶつかる音」を区別できる</li><li>ペンタトニックスケールで、伴奏に合わせて止まらずに弾ける</li><li>強拍でコードの音に着地する弾き方ができる</li></ul>
+
+<h2>音の 3 つの階級</h2>
+<p>あるコードが鳴っているとき、12 個の音は次の 3 つに分かれます。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>階級</th><th>どの音か</th><th>使い方</th></tr></thead><tbody>
+<tr><td><b>コードの音</b></td><td>そのコードのルート・3 度・5 度（・7 度）</td><td>いつ弾いても、どれだけ伸ばしても合う。強拍やフレーズの終わりに置く</td></tr>
+<tr><td><b>スケールの音</b></td><td>キーのスケールの音のうち、コードの音以外</td><td>コードの音どうしをつなぐ通り道。弱拍で短く使う</td></tr>
+<tr><td><b>キーの外の音</b></td><td>残りの 5 音</td><td>隣のコードの音へ半音で滑り込む飾りとして、ごく短く</td></tr>
+</tbody></table></div>
+<p>即興の基本は、<strong>強拍でコードの音に着地し、その間をスケールの音でつなぐ</strong>ことです。第 16 章の「メロディにコードを付ける」原理を、逆向きに使っています。</p>
+<div data-w="fig" data-title="コードが変わると、「いつ弾いても合う音」の場所が変わる" data-cap="数字はキーの度数です。濃い色がそのコードの音（いつ弾いても、伸ばしても合う）、うすい色がスケールの残りの音（つなぎに短く使う）、色のない鍵盤がキーの外の音です。">
+<i data-n="2 4 6 7" data-c="sc" data-n2="1 3 5 1'" data-c2="t" data-lab="deg" data-t="{ch:I} が鳴っているとき"></i>
+<i data-n="2 3 5 7" data-c="sc" data-n2="1 4 6 1'" data-c2="s" data-lab="deg" data-t="{ch:IV} が鳴っているとき"></i>
+<i data-n="1 3 4 6 1'" data-c="sc" data-n2="2 5 7" data-c2="d" data-lab="deg" data-t="{ch:V} が鳴っているとき"></i>
+</div>
+
+<h2>ペンタトニックスケール：外れにくい 5 音</h2>
+<p>メジャースケールから 4 番目と 7 番目を抜いた 5 音が、<strong>メジャーペンタトニックスケール</strong>です（1・2・3・5・6）。抜いた 4 と 7 は、第 5 章で見た「半音で隣へ進みたがる不安定な音」でした。これを抜くと半音の関係がなくなり、<strong>どの音をどの順番で弾いても、強くぶつかる所がなくなります</strong>。</p>
+<div data-w="scale" data-types="major,majpent" data-title="メジャースケールから 4 と 7 を抜く"></div>
+<p>ペンタトニックは、そのキーのダイアトニックコードのどれが鳴っていても大きく外れません。最初の即興は、このスケールだけで十分です。</p>
+<p>平行調の関係（第 4 章）はここでも成り立ちます。メジャーペンタトニックを 6 番目の音から弾き始めると、<strong>マイナーペンタトニック</strong>になります。使う 5 音は同じです。さらに 1 音（♭5）を足したものが<strong>ブルーススケール</strong>で、足した音が独特の泥くささを出します。</p>
+<div data-w="scale" data-types="minpent,blues" data-root="rel" data-title="マイナーペンタトニックとブルーススケール（平行調の主音から）"></div>
+<div class="box"><span class="bt">黒鍵だけで即興できます</span><p>黒鍵 5 つは、ちょうど F♯ メジャーペンタトニック（＝ D♯ マイナーペンタトニック）になっています。つまりキーを F♯ にすれば、<strong>黒鍵をどう弾いても合います</strong>。理屈より先に「即興できた」という体験をしたいときは、下の「伴奏を流す」の図で「黒鍵だけで合うキー（F♯）にする」を押して伴奏を流し、手元のピアノで黒鍵を自由に弾いてみてください。</p>
+<div data-w="fig" data-cap="色の付いた黒鍵が F♯ メジャーペンタトニックです。どのオクターブの黒鍵でも同じです。">
+<i data-n="F#3 G#3 A#3 C#4 D#4 F#4 G#4 A#4 C#5 D#5" data-c="sc" data-lab="none" data-t="黒鍵 5 つ ＝ F♯・G♯・A♯・C♯・D♯"></i>
+</div></div>
+
+<h2>伴奏を流して、手元のピアノで合わせる</h2>
+<p>伴奏を再生すると、いま鳴っているコードに合わせて、図の鍵盤の色が変わります。図を見ながら、色の付いた鍵盤（コードの音）と、うすい色の鍵盤（つなぎに使える音）だけを手元のピアノで弾けば、外れません。先に「お手本」と「比較」を聞いて、強拍でコードの音に着地するかどうかで聞こえ方がどう変わるかを確かめてください。</p>
+<div data-w="jam" data-title="伴奏を流す（弾ける音が図に出ます）"></div>
+
+<h2>ぶつかる音（アヴォイドノート）</h2>
+<p>スケールの音でも、<strong>コードの音のすぐ半音上にある音</strong>は、長く伸ばすと強くぶつかります。通り道として短く使う分には問題ありません。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>コード</th><th>伸ばすとぶつかる音（キーの度数）</th><th>理由</th></tr></thead><tbody>
+<tr><td><button data-ch="I"></button></td><td class="m">4</td><td>コードの 3 度（キーの 3）の半音上</td></tr>
+<tr><td><button data-ch="IIIm"></button></td><td class="m">4、1</td><td>ルート（3）と 5 度（7）の半音上</td></tr>
+<tr><td><button data-ch="V"></button></td><td class="m">1</td><td>コードの 3 度（キーの 7）の半音上</td></tr>
+<tr><td><button data-ch="VIm"></button></td><td class="m">4</td><td>コードの 5 度（キーの 3）の半音上</td></tr>
+<tr><td><button data-ch="IIm"></button> <button data-ch="IV"></button></td><td>特になし</td><td>—</td></tr>
+</tbody></table></div>
+<p>表を見ると、問題になるのはほとんど 4 番目の音です。ペンタトニックが 4 と 7 を抜いているのは、このためです。</p>
+<div data-w="fig" data-title="伸ばすとぶつかる音は、コードの音のすぐ半音上" data-cap="数字はキーの度数です。うすい色がコードの音、赤がぶつかる音。赤い鍵盤が、コードの音のすぐ右隣（半音上）にあることを確かめてください。▶ で、ぶつかった響きを聞けます。">
+<i data-ch="I" data-c="sc" data-n2="4" data-c2="d" data-lab="deg" data-t="{ch:I} の上で 4 を伸ばす" data-play></i>
+<i data-ch="V" data-c="sc" data-n2="1'" data-c2="d" data-lab="deg" data-t="{ch:V} の上で 1 を伸ばす" data-play></i>
+<i data-ch="VIm" data-c="sc" data-n2="4" data-c2="d" data-lab="deg" data-t="{ch:VIm} の上で 4 を伸ばす" data-play></i>
+</div>
+
+<h2>段階を踏んだ練習</h2>
+<p>最初から全部の音を使おうとすると、手が止まります。使う音を減らして、リズムに集中する所から始めます。伴奏は「伴奏を流す」の図で流すか、自分の左手でコードを白玉で弾きます。</p>
+<ol class="flow">
+<li><b>1 音だけ</b><span>主音だけを使い、リズムだけで即興します。長い音・短い音・休みを混ぜて、4 小節を「語る」。音が 1 つでも音楽になることを確かめます。</span></li>
+<li><b>2〜3 音</b><span>1・2・3 の 3 音だけ。隣へ動くだけで短いフレーズを作ります。</span></li>
+<li><b>ペンタトニック 5 音</b><span>1 オクターブの中だけで。フレーズとフレーズの間に必ず休みを入れます。</span></li>
+<li><b>強拍でコードの音</b><span>コードが変わる瞬間（小節の頭）に、色の付いた鍵盤のどれかを弾く。それ以外は自由。</span></li>
+<li><b>スケール全部</b><span>4 と 7 を、通り道として短く混ぜます。</span></li>
+</ol>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>コードの音＝安全。スケールの音＝つなぎ。強拍でコードの音に着地する。</li>
+<li>ペンタトニック（1・2・3・5・6）は、4 と 7 を抜いた外れにくい 5 音。</li>
+<li>コードの音の半音上は、伸ばすとぶつかる。</li>
+<li>使う音を減らして、リズムから始める。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>左手で G♭ と D♭（黒鍵）を一緒に押さえて伸ばし、右手で黒鍵だけを自由に弾く。2 分間止まらずに。</li>
+<li>キー C で、左手は C → Am → F → G を白玉でループ。右手は C・D・E・G・A（メジャーペンタトニック）だけで即興する。</li>
+<li>同じ伴奏で、小節の頭だけは必ずコードの音（C なら C・E・G）を弾く、という決まりを足す。</li>
+<li>スマホで録音して聞き返す。弾いているときには気づかない「よかった瞬間」を見つけて、もう一度再現する。</li></ol>
+<div data-w="fig" data-title="1 番と 2 番の手の場所" data-cap="うすい色が左手、青が右手で使う音です。">
+<i data-n="Gb2 Db3" data-c="sc" data-n2="F#4 G#4 A#4 C#5 D#5" data-c2="t" data-lab="none" data-t="1 番：左手 G♭・D♭、右手は黒鍵だけ"></i>
+<i data-n="C3" data-c="sc" data-n2="C4 D4 E4 G4 A4" data-c2="t" data-labs="C,C,D,E,G,A" data-t="2 番：右手は C・D・E・G・A（左手は C → A → F → G）"></i>
+</div></div>
+</section>
+
+<section class="view" id="c19" hidden>
+<p class="lead">合う音を並べるだけでは、音楽として聞こえません。聞き手が「意味のあるまとまり」として受け取れる形にする必要があります。その形の作り方は、話し方に似ています。</p>
+<ul class="can"><li>短いモチーフを作り、それを変形して展開できる</li><li>「問い」と「答え」の形でフレーズを組める</li><li>次のコードの音を狙って着地できる</li></ul>
+
+<h2>フレーズは文章、休みは息継ぎ</h2>
+<p>話すとき、人は文を区切り、息を継ぎます。区切りなく話し続けられると、内容が頭に入りません。演奏も同じで、<strong>ひとまとまり弾いたら休む</strong>ことで、初めてフレーズとして聞こえます。初心者の即興が雑然と聞こえる最大の原因は、音の選び方ではなく、<strong>弾きすぎて休みがないこと</strong>です。2 小節弾いたら 1〜2 拍休む、を最初の決まりにしてください。</p>
+
+<h2>モチーフ：短い種を育てる</h2>
+<p>3〜5 音の短いかたまりを<strong>モチーフ</strong>と呼びます。次々に新しいことを弾くのではなく、<strong>1 つのモチーフを繰り返し、少しずつ変えていく</strong>と、聞き手は「さっきのあれだ」と認識でき、まとまりが生まれます。変え方には決まった型があります。</p>
+<div data-w="roll" data-legend data-bpm="100" data-prog="I VIm IV V" data-title="1 つのモチーフを 6 通りに展開する">
+<div data-v data-name="元のモチーフ" data-mel="5:.5 6:.5 1' 6:2">4 音。短い音 2 つ、中くらい、長い音。上がって少し下がる形。</div>
+<div data-v data-name="そのまま繰り返す" data-mel="5:.5 6:.5 1' 6:2 5:.5 6:.5 1' 6:2 5:.5 6:.5 1' 6:2 5:.5 6:.5 1' 6:2">下のコードが変わるので、同じ音でも聞こえ方が変わります。最も簡単で、効果があります。</div>
+<div data-v data-name="高さをずらす" data-mel="5:.5 6:.5 1' 6:2 6:.5 7:.5 2' 1':2 1':.5 2':.5 4' 3':2 2':.5 3':.5 5' 2':2">同じ形のまま、始まりの音を上げていきます（ゼクエンツ）。だんだん盛り上がります。</div>
+<div data-v data-name="リズムを変える" data-mel="5:.5 6:.5 1' 6:2 5 6 1':.5 6:1.5 5:.5 6:1.5 1':.5 6:1.5 5:1.5 6:.5 1':2">音の並びは同じまま、長さだけを変えます。</div>
+<div data-v data-name="音を変える" data-mel="5:.5 6:.5 1' 6:2 5:.5 6:.5 3' 1':2 4:.5 6:.5 1' 6:2 5:.5 7:.5 2' 5:2">リズムは同じまま、高さだけを変えます。リズムが同じなら、同じモチーフに聞こえます。</div>
+<div data-v data-name="上下を逆にする" data-mel="5:.5 6:.5 1' 6:2 1':.5 6:.5 5 6:2 5:.5 6:.5 1' 6:2 2':.5 1':.5 7 5:2">上がる形を、下がる形にします。元の形と交互に置くと、対話のようになります。</div>
+<div data-v data-name="一部だけ使う・休む" data-mel="5:.5 6:.5 1' 6:2 _:1 1' 6:2 5:.5 6:.5 1' _:2 _:2 1' 6">後半だけ、前半だけ、と切り取ります。休みが入ると余裕が出ます。</div>
+</div>
+<p>この中で最も強く「同じもの」と感じさせるのは<strong>リズム</strong>です。音の高さを全部変えても、リズムが同じなら同じモチーフに聞こえます。即興で迷ったら、直前に弾いたリズムをそのまま使い、音だけ変えてください。</p>
+
+<h2>問いと答え</h2>
+<p>4 小節を「前半 2 小節＝問い、後半 2 小節＝答え」に分ける形です。<strong>問いは不安定な音（2・4・6・7）で終わらせて続きを待たせ、答えは安定した音（1・3・5）で終わらせます</strong>。答えの出だしは、問いの出だしと似せます。</p>
+<div data-w="roll" data-legend data-bpm="96" data-prog="I IV V I" data-mel="3:.5 5:.5 6 5:2 6:.5 5:.5 4 2:2 7,:.5 2:.5 4 2:2 3:.5 2:.5 1:3" data-secs="0:問い（2 で止まり、続きを待たせる）,8:答え（1 に着いて終わる）" data-name="問いと答え" data-title="問いと答えの形"></div>
+<p>1 人で両方弾いてもよいし、「右手の高い音域で問い、低い音域で答え」のように場所を分けると、2 人が会話しているように聞こえます（コール＆レスポンス）。</p>
+
+<h2>ターゲットノート：着地点を先に決める</h2>
+<p>フレーズを「どこから始めるか」ではなく、<strong>「どの音に着地するか」から考えます</strong>。着地点（ターゲットノート）は、次のコードが鳴る瞬間のコードの音です。中でも<strong>3 度</strong>は、そのコードがメジャーかマイナーかを決める音なので、3 度に着地するとコードの変化が最もはっきり伝わります。</p>
+<p>着地点へは、<strong>すぐ隣の音（半音か全音）から入る</strong>と自然です。下の例では、各小節の頭で、そのコードの 3 度に隣の音から着地しています。</p>
+<div data-w="roll" data-bpm="92" data-style="arpL" data-prog="IIm7 V7 IM7 %" data-mel="4 6 2' 1' 7:2 2' 4' 3':4" data-ann="0:*3 度,4:*3 度,7:*3 度" data-name="3 度を狙って着地する" data-title="コードの 3 度をつないでいく"></div>
+<p>青い音が各コードの 3 度です。2 小節目の頭は、直前の音から半音下がって V7 の 3 度に、3 小節目の頭も半音下がって IM7 の 3 度に着いています。伴奏がなくても、この 1 本の線だけでコード進行が聞こえてきます。</p>
+<div data-w="fig" data-title="着地点：IIm7・V7・IM7 の 3 度" data-cap="うすい色が各コードの音、濃い色がその 3 度です。まずこの 3 音だけを、コードが変わる瞬間に手元のピアノで弾いてみてください。慣れたら、すぐ隣の鍵盤から入ります。">
+<i data-ch="IIm7" data-c="sc" data-n2="4" data-c2="s" data-t="{ch:IIm7}：3 度は {d:4}"></i>
+<i data-ch="V7" data-c="sc" data-n2="7" data-c2="d" data-t="{ch:V7}：3 度は {d:7}"></i>
+<i data-ch="IM7" data-c="sc" data-n2="3" data-c2="t" data-t="{ch:IM7}：3 度は {d:3}"></i>
+</div>
+
+<h2>リズムと形の引き出し</h2>
+<ul>
+<li><strong>拍の頭から始めない</strong>。1 拍目を休んで「と」から入る、または前の小節の終わりから食って入ると、流れが出ます。</li>
+<li><strong>長い音と短い音を混ぜる</strong>。同じ長さの音が続くと、練習曲のように聞こえます。</li>
+<li><strong>隣へ動くのが基本、跳ぶのはここぞという所だけ</strong>。大きく跳んだあとは、逆方向へ隣の音で戻ると落ち着きます。</li>
+<li><strong>山を 1 つ作る</strong>。フレーズの中で一番高い音は 1 回だけにします。何度も同じ高さに届くと、山がぼやけます。</li>
+<li><strong>同じ音を繰り返す</strong>。1 つの音をリズムを変えて連打するだけで、立派なフレーズになります。</li>
+</ul>
+
+<h2>左手は固定する</h2>
+<p>即興の練習では、左手は単純な型（白玉か、ルートと 5 度）を繰り返すだけにして、考えなくても弾ける状態にします。意識のすべてを右手のフレーズに使うためです。左手を凝るのは、右手が自由に動くようになってからで構いません。</p>
+
+<h2>練習法：制限を付ける</h2>
+<p>「自由に弾いてください」が最も難しい課題です。制限があるほうが、かえって弾けます。1 回の練習で制限を 1 つ決めてください。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>制限</th><th>鍛えられること</th></tr></thead><tbody>
+<tr><td>使う音は 3 つだけ</td><td>リズムと間の取り方</td></tr>
+<tr><td>リズムは 1 種類だけ、音は自由</td><td>モチーフを保ったまま音を選ぶ力</td></tr>
+<tr><td>2 小節弾いたら 2 小節休む</td><td>フレーズの区切り</td></tr>
+<tr><td>小節の頭は必ずコードの 3 度</td><td>コード進行を追う力</td></tr>
+<tr><td>耳コピした好きなフレーズを、12 のキーで弾く</td><td>語彙。自分の手持ちのフレーズが増える</td></tr>
+</tbody></table></div>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>弾いたら休む。休みがフレーズを作る。</li>
+<li>1 つのモチーフを繰り返し、変形する。リズムを保てば同じものに聞こえる。</li>
+<li>問い（不安定な音で止める）と答え（安定した音で終わる）。</li>
+<li>次のコードの 3 度を、隣の音から狙う。</li>
+<li>左手は固定。練習では制限を 1 つ付ける。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>左手で C → Am → F → G を白玉でループ。右手で 4 音のモチーフを 1 つ作り、4 小節とも同じモチーフを弾く。</li>
+<li>同じモチーフのリズムを保ったまま、小節ごとに音だけを変える。</li>
+<li>2 小節の問い（D か B で止める）と、2 小節の答え（C で終わる）を作る。</li>
+<li>Dm7 → G7 → CM7 で、F（Dm7 の 3 度）→ B（G7 の 3 度）→ E（CM7 の 3 度）を小節の頭で弾き、その間を自由につなぐ。</li></ol></div>
+</section>
+
+<section class="view" id="c20" hidden>
+<p class="lead">作曲は、時間をかけて行う即興です。即興の章で使った道具がそのまま使えます。ここでは、覚えやすく、歌いやすいメロディに共通する作りを整理します。</p>
+<ul class="can"><li>コードの音と、それ以外の音（非和声音）を使い分けてメロディを書ける</li><li>8 小節のメロディを「提示・反復・展開」の形で組み立てられる</li><li>A メロとサビで、メロディの性格を作り分けられる</li></ul>
+
+<h2>メロディを決める 3 つの要素</h2>
+<ul><li><strong>コードとの関係</strong>：どの音がコードの音で、どの音がそうでないか。</li><li><strong>音の高さの動き</strong>：隣へ動くか、跳ぶか。全体としてどんな曲線を描くか。</li><li><strong>リズム</strong>：どんな長さの音を、どこに置くか。</li></ul>
+
+<h2>コードの音と、それ以外の音</h2>
+<p>強拍にコードの音を置くのが基本でした（第 16 章）。しかしコードの音だけで作ったメロディは、分散和音のように硬く聞こえます。<strong>コードの音ではない音（非和声音）を、決まった作法で混ぜる</strong>と、なめらかさや切なさが出ます。作法は「必ずコードの音へ隣の音で解決する」ことで、置く場所によって名前が付いています。</p>
+<div data-w="roll" data-legend data-bpm="84" data-title="5 種類の非和声音（紫の音）">
+<div data-v data-name="経過音" data-prog="I IV" data-mel="3 4 5:2 6:4" data-ann="1:経過音">コードの音からコードの音へ、<b>隣の音を通って進む</b>。弱拍に置く。最もよく使い、最も目立ちません。</div>
+<div data-v data-name="刺繍音" data-prog="I %" data-mel="5 6 5:2 3:4" data-ann="1:刺繍音">コードの音から<b>隣へ行って、元の音に戻る</b>。弱拍に置く。揺らぎを付けます。</div>
+<div data-v data-name="倚音" data-prog="I IV" data-mel="4 3:3 7 6:3" data-ann="0:倚音,2:倚音"><b>強拍にいきなり</b>コード外の音を置き、すぐ隣のコードの音へ解決する。強くぶつかってからほどけるので、切なさ・甘さが出ます。J-POP のサビで多用されます。</div>
+<div data-v data-name="掛留音" data-prog="V I" data-mel="5:2 4:2 4:2 3:2" data-ann="2:掛留音">前のコードの音を<b>コードが変わっても伸ばしたまま</b>にし、遅れて解決する。倚音と似ていますが、前から引き継ぐので柔らかく聞こえます。</div>
+<div data-v data-name="先取音" data-prog="V I" data-mel="7:2 2:1.5 1:.5 1:4" data-ann="2:先取音">次のコードの音を、<b>コードが変わる直前に先に弾く</b>。第 2 章のシンコペーション（食い）の正体はたいていこれです。</div>
+</div>
+<p>使い分けの目安：<strong>なめらかにしたいなら経過音・刺繍音（弱拍）、感情を強めたいなら倚音・掛留音（強拍）、勢いを付けたいなら先取音</strong>。</p>
+
+<h2>音の動き：隣が基本、跳ぶのは特別</h2>
+<ul>
+<li><strong>隣の音へ動く（順次進行）が 7〜8 割</strong>。歌いやすく、自然に聞こえます。</li>
+<li><strong>跳ぶ（跳躍）のは印象づけたい所</strong>。大きく跳んだあとは、逆方向へ隣の音で戻ると落ち着きます。</li>
+<li><strong>音域は 1 オクターブ強に収める</strong>。歌うことを考えると、最低音から最高音まで 1 オクターブと数音が限度です。</li>
+<li><strong>最高音は 1 か所</strong>。曲の中で一番高い音は、一番盛り上げたい所（ふつうはサビ）で 1 回だけ使います。</li>
+</ul>
+
+<h2>リズム：覚えやすさの正体</h2>
+<p>覚えやすいメロディは、<strong>同じリズムを繰り返しています</strong>。第 19 章で見たとおり、リズムが同じなら音が変わっても同じモチーフに聞こえます。1〜2 小節のリズムの型を決め、それを高さを変えて繰り返すのが、メロディ作りの最も確実な方法です。歌詞を付ける場合は、言葉の音の数と、息継ぎの場所もリズムを決める手がかりになります。</p>
+
+<h2>8 小節の組み立て：提示・反復・展開</h2>
+<p>ばらばらのフレーズを 8 小節並べても、まとまりません。よく使われる組み立ては <strong>2 小節 ＋ 2 小節 ＋ 4 小節</strong>です。</p>
+<ul><li><strong>最初の 2 小節（a）</strong>：モチーフを提示する。</li><li><strong>次の 2 小節（a′）</strong>：同じリズムで、高さを変えて繰り返す。ここで聞き手がモチーフを覚えます。最後は不安定な音で止め、続きを待たせます。</li><li><strong>後半の 4 小節（b）</strong>：新しい動きで一番高い所へ行き、最後は主音に着地して終わる。</li></ul>
+<div data-w="roll" data-legend data-bpm="100" data-style="arpL" data-prog="I VIm IV V I VIm IV,V I" data-mel="5 3:.5 5:.5 1':2 6 5:.5 6:.5 3:2 6 4:.5 6:.5 1':2 7 6:.5 7:.5 2':2 3' 2':.5 1':.5 5:2 6 1' 3':2 4' 3' 2' 7 1':4" data-secs="0:a（提示）,8:a′（同じリズムで繰り返す）,16:b（山を作って、着地する）" data-name="8 小節のメロディ" data-title="2 ＋ 2 ＋ 4 の組み立て"></div>
+<p>1〜4 小節目は全部同じリズム（長・短短・長）です。5 小節目で初めてリズムが変わり、一番高い音が出て、8 小節目で主音に着きます。4 小節目が 2（不安定）で止まり、8 小節目が 1（安定）で終わるのは、第 19 章の「問いと答え」と同じ作りです。</p>
+
+<h2>セクションによる作り分け</h2>
+<div class="tw"><table class="tbl"><thead><tr><th></th><th>A メロ</th><th>サビ</th></tr></thead><tbody>
+<tr><td><b>音域</b></td><td>低め〜中くらい。狭い範囲</td><td>高め。曲の最高音はここ</td></tr>
+<tr><td><b>リズム</b></td><td>細かい音が多い。語るように</td><td>長い音が多い。歌い上げる</td></tr>
+<tr><td><b>動き</b></td><td>隣へ動くのが中心</td><td>印象的な跳躍を入れる</td></tr>
+<tr><td><b>繰り返し</b></td><td>ゆるやか</td><td>同じフレーズをはっきり繰り返す</td></tr>
+</tbody></table></div>
+
+<h2>2 つの作り方</h2>
+<ul>
+<li><strong>コードから作る</strong>：先に 4〜8 小節のコード進行を決め、それをループさせながら、上でメロディを即興して、良かったものを残す。コードが道案内になるので、初心者はこちらが楽です。</li>
+<li><strong>メロディから作る</strong>：鼻歌でメロディを先に作り、あとからコードを付ける（第 16 章）。歌いやすいメロディになりやすい反面、コード付けの力が必要です。</li>
+</ul>
+<p>どちらが正しいということはなく、多くの人は両方を行き来します。<a href="#/why/c22">第 22 章のスケッチパッド</a>は「コードから作る」方法の練習台です。</p>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>強拍はコードの音。非和声音は、隣のコードの音へ解決させる。</li>
+<li>弱拍の経過音・刺繍音でなめらかに、強拍の倚音・掛留音で切なく。</li>
+<li>隣へ動くのが基本。最高音は 1 か所。</li>
+<li>同じリズムを繰り返すと覚えやすい。8 小節は 2＋2＋4。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>左手で C → Am → F → G をループ。右手で、コードの音だけを使った 4 小節のメロディを作る。</li>
+<li>そのメロディの、コードの音とコードの音の間に、経過音を 2 か所入れる。</li>
+<li>どこか 1 か所の小節の頭を、コードの音の 1 つ上の音に替え、次の拍で元の音に下りる（倚音）。聞こえ方の変化を確かめる。</li>
+<li>2 小節のリズムの型を決め、それを 3 回繰り返してから、4 回目だけ変えて終わる 8 小節を作る。</li></ol></div>
+</section>
+
+<section class="view" id="c21" hidden>
+<p class="lead">8 小節のメロディとコードができたら、それを 1 曲の長さに組み立てます。曲はいくつかのセクション（区切り）でできていて、セクションどうしの「違い」が、曲の展開を作ります。</p>
+<ul class="can"><li>J-POP の標準的な構成と、各セクションの役割が分かる</li><li>セクションどうしに対比を付ける手段を 5 つ使える</li><li>短いピアノ曲を、始まりから終わりまで組み立てられる</li></ul>
+
+<h2>J-POP の標準的な構成</h2>
+<p>下の図は、J-POP でよく使われる構成です。棒の幅が小節数、高さが盛り上がりの度合いを表します（数字は小節数の目安）。</p>
+<div class="tw"><div class="struct">
+ <div class="q" style="--w:4;--e:36">イントロ<small>4</small></div>
+ <div style="--w:8;--e:42">A メロ<small>8</small></div>
+ <div class="b" style="--w:8;--e:60">B メロ<small>8</small></div>
+ <div class="c" style="--w:8;--e:88">サビ<small>8</small></div>
+ <div class="q" style="--w:4;--e:46">間奏<small>4</small></div>
+ <div style="--w:8;--e:48">A メロ<small>8</small></div>
+ <div class="b" style="--w:8;--e:64">B メロ<small>8</small></div>
+ <div class="c" style="--w:8;--e:90">サビ<small>8</small></div>
+ <div class="q" style="--w:8;--e:56">C メロ<small>8</small></div>
+ <div class="c" style="--w:4;--e:32">落ちサビ<small>4</small></div>
+ <div class="c" style="--w:8;--e:100">最後のサビ<small>8</small></div>
+ <div class="q" style="--w:4;--e:38">アウトロ<small>4</small></div>
+</div></div>
+<p>A メロ → B メロ → サビのひとまとまりを「1 番（ワンコーラス）」と呼び、これを 2 回繰り返してから、変化を付けて最後のサビへ向かう、というのが骨組みです。英語では A メロを Verse、B メロを Pre-Chorus、サビを Chorus、C メロを Bridge と呼びます。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>セクション</th><th>役割</th><th>作り方の目安</th></tr></thead><tbody>
+<tr><td><b>イントロ</b></td><td>曲の世界へ引き込む</td><td>サビのコード進行やメロディの一部を使うと、まとまる</td></tr>
+<tr><td><b>A メロ</b></td><td>物語を語り始める。落ち着いた導入</td><td>低めの音域、細かいリズム、静かな伴奏</td></tr>
+<tr><td><b>B メロ</b></td><td>サビへの助走。雰囲気を変える</td><td>A メロと違う進行で始める。最後は V で止めて、サビへ引っぱる</td></tr>
+<tr><td><b>サビ</b></td><td>曲の顔。一番伝えたい所</td><td>最高音、長い音、はっきりした繰り返し</td></tr>
+<tr><td><b>C メロ</b></td><td>2 回繰り返したあとの気分転換</td><td>それまで使っていないコードや音域</td></tr>
+<tr><td><b>落ちサビ</b></td><td>最後の爆発の前に、一度静かにする</td><td>伴奏を減らし、サビのメロディを静かに</td></tr>
+<tr><td><b>最後のサビ</b></td><td>頂点</td><td>音を一番厚く。半音〜全音上に転調することも</td></tr>
+</tbody></table></div>
+
+<h2>対比を付ける 5 つの手段</h2>
+<p>セクションが切り替わったと感じさせるには、何かをはっきり変える必要があります。変えられるものは次の 5 つです。全部を変える必要はなく、2〜3 個で十分です。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>何を変えるか</th><th>例</th></tr></thead><tbody>
+<tr><td><b>最初のコード</b></td><td>A メロは I 始まり、B メロは IV 始まり、サビは IV か VIm 始まり。第 10 章の「始める位置をずらす」がここで使えます</td></tr>
+<tr><td><b>メロディの音域</b></td><td>A メロは低く、サビは高く</td></tr>
+<tr><td><b>メロディのリズム</b></td><td>A メロは細かく、サビは長い音で</td></tr>
+<tr><td><b>コードの変わる速さ</b></td><td>A メロは 1 小節に 1 つ、B メロの後半は 2 拍ごと</td></tr>
+<tr><td><b>伴奏の密度と強さ</b></td><td>A メロは白玉、サビは 8 分刻み（第 15 章）</td></tr>
+</tbody></table></div>
+
+<h2>小節数は 4 と 8 が基本</h2>
+<p>セクションの長さは、4 小節か 8 小節（ときに 16 小節）が基本です。人は 4 の倍数の区切りを自然に感じるからです。その上で、B メロの最後に 1〜2 小節足してサビを焦らす、といった「わざと崩す」手も使われます。まずは 8 小節ずつで組んでください。</p>
+
+<h2>ピアノ曲としての構成</h2>
+<p>歌のないピアノ曲なら、もっと短い形で十分に成立します。最初の 1 曲は、次の形がおすすめです。</p>
+<p class="out">イントロ 4 小節　→　A（8 小節）　→　A′（8 小節、少し音を足す）　→　B（8 小節、別の進行）　→　A″（8 小節、一番厚く）　→　エンディング 4 小節</p>
+<p>合計 40 小節、BPM 90 なら 2 分弱です。A が 3 回出てくるので、<strong>作る素材は「A の 8 小節」と「B の 8 小節」の 2 つだけ</strong>です。同じ A でも、第 17 章の「音域・密度・強弱」を変えれば、繰り返すたびに違って聞こえます。この「主題 → 別の部分 → 主題に戻る」という形は、クラシックの時代からある最も基本的な構成です。</p>
+
+<h2>仕上げの確認</h2>
+<ul class="chk">
+<li><label><input type="checkbox" data-save="fin1" id="fin1"><span>曲の最高音は 1 か所（一番盛り上げたい所）にあるか</span></label></li>
+<li><label><input type="checkbox" data-save="fin2" id="fin2"><span>各セクションの最後は、次へ進みたくなる終わり方（V で止める）か、終わった感じ（I に着く）か、意図どおりか</span></label></li>
+<li><label><input type="checkbox" data-save="fin3" id="fin3"><span>覚えられるリズムの型が、繰り返されているか</span></label></li>
+<li><label><input type="checkbox" data-save="fin4" id="fin4"><span>セクションが変わったことが、聞いて分かるか（対比が 2 つ以上あるか）</span></label></li>
+<li><label><input type="checkbox" data-save="fin5" id="fin5"><span>静かな所と、にぎやかな所の差があるか</span></label></li>
+<li><label><input type="checkbox" data-save="fin6" id="fin6"><span>メロディを、伴奏なしで歌って成立するか</span></label></li>
+</ul>
+
+<div class="box key"><span class="bt">要点</span><ul>
+<li>曲はセクションの組み合わせ。A メロ（導入）→ B メロ（助走）→ サビ（頂点）。</li>
+<li>対比は、最初のコード・音域・リズム・コードの変わる速さ・伴奏の密度で付ける。</li>
+<li>長さは 4・8 小節単位。</li>
+<li>最初のピアノ曲は A–A′–B–A″ の形で、素材は 8 小節 × 2 つ。</li></ul></div>
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>好きな曲を 1 曲、最初から最後まで聞きながら、セクションの名前と小節数を紙に書き出す。上の図と比べる。</li>
+<li>その曲の A メロとサビで、「最初のコード」「メロディの音域」「伴奏の密度」がどう違うかを 1 行ずつ書く。</li>
+<li>第 20 章で作った 8 小節を A とし、別の進行で 8 小節の B を作り、A–A′–B–A″ の形で通して弾く。</li></ol></div>
+</section>
+
+<section class="view" id="c22" hidden>
+<p class="lead">ここまでの内容を使って、実際に 4〜8 小節を作る道具です。コード進行を選び、マスを押してメロディを置き、すぐに聞けます。コードの音がどこにあるかが色で見えるので、「強拍にコードの音」を目で確かめながら作れます。</p>
+<div class="box pre">キーは右上で変えられます。できたメロディは、下に出る度数を見ながら手元のピアノで弾いてください。</div>
+
+<div data-w="sketch" data-title="スケッチパッド"></div>
+
+<h2>作る手順</h2>
+<ol class="flow">
+<li><b>キー、テンポ、進行を決める</b><span>「進行のひな形」から 1 つ選ぶか、小節ごとにコードを選びます。迷ったら王道進行か小室進行から。</span></li>
+<li><b>ループを流して、鼻歌を乗せる</b><span>メロディを消して再生し、伴奏だけを聞きながら鼻歌を歌います。良いと思った断片が出るまで繰り返します。</span></li>
+<li><b>1 小節目にリズムの型を置く</b><span>3〜5 個の音で。色の付いたマス（コードの音）を、1 拍目と 3 拍目（灰色の列）に置くと安定します。</span></li>
+<li><b>2 小節目は、同じリズムで高さを変える</b><span>色の付いたマスの位置が変わるので、それに合わせて上下にずらします。</span></li>
+<li><b>3 小節目で変化を付け、4 小節目で着地する</b><span>3 小節目に一番高い音を置き、4 小節目は長い音で終わります。次へ続けたいなら 2 や 5、終わりたいなら 1 に着地します。</span></li>
+<li><b>聞いて、削る</b><span>再生して、不要な音を消します。音を減らした方が良くなることが多いです。休符を入れて息継ぎを作ります。</span></li>
+<li><b>8 小節に広げる</b><span>「8 小節」に切り替え、後半を作ります。前半の出だしを後半でも使うと、まとまります。</span></li>
+</ol>
+<p>手が動かないときは「メロディのたたき台を作る」を押してください。「強拍にコードの音、間は隣の音でつなぐ、リズムを繰り返す」という決まりだけで自動生成したメロディが入ります。そのままでは平凡ですが、<strong>気に入らない音を 2〜3 個動かす</strong>ところから始めると、白紙から作るよりずっと楽です。</p>
+
+<h2>ここで試せる実験</h2>
+<ul>
+<li><strong>コードだけ替える</strong>：メロディはそのままで、コードを 1 つ別のものに替える。色の付いたマスが動き、同じメロディの聞こえ方が変わります（リハーモナイズ）。</li>
+<li><strong>キーの外のコードを入れる</strong>：3 小節目を III7 に替えて、次の VIm への引力を聞く。紫のマスが、キーの外から来た音です。</li>
+<li><strong>倚音を作る</strong>：小節の頭の音を、色の付いたマスの 1 つ上にずらし、次の拍で色の付いたマスへ下ろす。</li>
+<li><strong>左手の形を替える</strong>：同じ曲が、バラードにも軽快な曲にもなります。</li>
+<li><strong>キーを替える</strong>：右上のキーを変えて、高さによる印象の違いを聞く。</li>
+</ul>
+
+<h2>できたものを、ピアノと制作ソフトへ</h2>
+<p>このスケッチパッドは、スケールの 7 音と 8 分音符までしか扱えません。気に入ったものができたら、下に出ている「コード」「メロディ（度数）」を見ながら、実際のピアノで弾いてください。弾くと、もっと細かいリズムや、スケールにない音を足したくなるはずです。曲として残すなら、GarageBand などの音楽制作ソフト（DAW）に打ち込むか、スマホで録音しておきます。</p>
+
+<div class="box try"><span class="bt">ピアノで試す</span><ol>
+<li>スケッチパッドで 4 小節を 1 つ作り、ピアノで両手で弾けるようにする。</li>
+<li>同じ進行で、まったく別のメロディをもう 1 つ作る。リズムの型を変える所から始める。</li>
+<li>1 つ目を A、別の進行で作ったものを B として、第 21 章の A–A′–B–A″ の形で 1 曲にまとめる。</li></ol></div>
+</section>
+
+<section class="view" id="ref" hidden>
+
+<h2>いまのキーの早見表</h2>
+<p>右上のキーに連動します（いまは <b data-k="name"></b>）。</p>
+<div data-w="diatonic" data-title="ダイアトニックコード"></div>
+<div class="tw"><table class="tbl"><thead><tr><th>型</th><th>度数</th><th>いまのキーでは</th></tr></thead><tbody>
+<tr><td>カデンツ</td><td class="m">I – IV – V – I</td><td class="m" data-k="ch:I IV V I"></td></tr>
+<tr><td>1564</td><td class="m">I – V – VIm – IV</td><td class="m" data-k="ch:I V VIm IV"></td></tr>
+<tr><td>1645</td><td class="m">I – VIm – IV – V</td><td class="m" data-k="ch:I VIm IV V"></td></tr>
+<tr><td>1625</td><td class="m">I – VIm – IIm – V</td><td class="m" data-k="ch:I VIm IIm V"></td></tr>
+<tr><td>王道進行</td><td class="m">IV – V – IIIm – VIm</td><td class="m" data-k="ch:IV V IIIm VIm"></td></tr>
+<tr><td>小室進行</td><td class="m">VIm – IV – V – I</td><td class="m" data-k="ch:VIm IV V I"></td></tr>
+<tr><td>丸サ進行</td><td class="m">IVM7 – III7 – VIm7 – Vm7 – I7</td><td class="m" data-k="ch:IVM7 III7 VIm7 Vm7 I7"></td></tr>
+<tr><td>カノン進行</td><td class="m">I – V – VIm – IIIm – IV – I – IV – V</td><td class="m" data-k="ch:I V VIm IIIm IV I IV V"></td></tr>
+<tr><td>ツーファイブワン</td><td class="m">IIm7 – V7 – IM7</td><td class="m" data-k="ch:IIm7 V7 IM7"></td></tr>
+<tr><td>セカンダリードミナント</td><td class="m">III7→VIm / VI7→IIm / II7→V / I7→IV</td><td class="m" data-k="ch:III7 VI7 II7 I7"></td></tr>
+<tr><td>借用和音</td><td class="m">IVm / ♭VI / ♭VII</td><td class="m" data-k="ch:IVm bVI bVII"></td></tr>
+</tbody></table></div>
+
+<h2>コードの種類</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>記号（ルート C）</th><th>半音の積み方</th><th>構成音（度）</th><th>響き</th></tr></thead><tbody>
+<tr><td class="m">C</td><td class="m">4＋3</td><td class="m">R 3 5</td><td>明るい・安定</td></tr>
+<tr><td class="m">Cm</td><td class="m">3＋4</td><td class="m">R ♭3 5</td><td>暗い・切ない</td></tr>
+<tr><td class="m">Cdim</td><td class="m">3＋3</td><td class="m">R ♭3 ♭5</td><td>不安</td></tr>
+<tr><td class="m">Caug</td><td class="m">4＋4</td><td class="m">R 3 ♯5</td><td>浮く</td></tr>
+<tr><td class="m">CM7</td><td class="m">4＋3＋4</td><td class="m">R 3 5 7</td><td>透明・おしゃれ</td></tr>
+<tr><td class="m">C7</td><td class="m">4＋3＋3</td><td class="m">R 3 5 ♭7</td><td>次へ進みたい</td></tr>
+<tr><td class="m">Cm7</td><td class="m">3＋4＋3</td><td class="m">R ♭3 5 ♭7</td><td>柔らかい暗さ</td></tr>
+<tr><td class="m">Cm7(♭5)</td><td class="m">3＋3＋4</td><td class="m">R ♭3 ♭5 ♭7</td><td>暗く不安定</td></tr>
+<tr><td class="m">Cdim7</td><td class="m">3＋3＋3</td><td class="m">R ♭3 ♭5 6</td><td>強い不安・つなぎ</td></tr>
+<tr><td class="m">Csus4</td><td class="m">5＋2</td><td class="m">R 4 5</td><td>宙づり</td></tr>
+<tr><td class="m">Cadd9</td><td class="m">—</td><td class="m">R 3 5 9</td><td>きらっとする</td></tr>
+<tr><td class="m">C6</td><td class="m">4＋3＋2</td><td class="m">R 3 5 6</td><td>懐かしい</td></tr>
+</tbody></table></div>
+
+<h2>用語集</h2>
+<div class="tw"><table class="tbl"><thead><tr><th>用語</th><th>英語</th><th>意味</th><th>章</th></tr></thead><tbody>
+<tr><td>半音 / 全音</td><td>half step / whole step</td><td>隣の鍵盤までの距離 / その 2 つ分</td><td><a href="#/why/c01">1</a></td></tr>
+<tr><td>オクターブ</td><td>octave</td><td>半音 12 個分。同じ名前の音どうしの距離</td><td><a href="#/why/c01">1</a></td></tr>
+<tr><td>異名同音</td><td>enharmonic</td><td>同じ鍵盤に 2 つの名前があること（C♯＝D♭）</td><td><a href="#/why/c01">1</a></td></tr>
+<tr><td>拍 / 小節 / 拍子</td><td>beat / bar / meter</td><td>一定の脈 / 拍のまとまり / 1 小節の拍の数</td><td><a href="#/why/c02">2</a></td></tr>
+<tr><td>シンコペーション</td><td>syncopation</td><td>裏拍から伸ばして強拍をまたぐリズム</td><td><a href="#/why/c02">2</a></td></tr>
+<tr><td>音程</td><td>interval</td><td>2 つの音の距離</td><td><a href="#/why/c03">3</a></td></tr>
+<tr><td>トライトーン</td><td>tritone</td><td>半音 6 個の音程。最も不安定</td><td><a href="#/why/c03">3</a></td></tr>
+<tr><td>スケール（音階）</td><td>scale</td><td>12 音から選んだ音の並び</td><td><a href="#/why/c04">4</a></td></tr>
+<tr><td>キー（調）</td><td>key</td><td>中心の音と、その曲で使うスケール</td><td><a href="#/why/c04">4</a></td></tr>
+<tr><td>主音</td><td>tonic</td><td>キーの中心の音。スケールの 1 番目</td><td><a href="#/why/c04">4</a></td></tr>
+<tr><td>平行調 / 同主調</td><td>relative / parallel key</td><td>使う音が同じメジャーとマイナー / 主音が同じメジャーとマイナー</td><td><a href="#/why/c04">4</a></td></tr>
+<tr><td>五度圏</td><td>circle of fifths</td><td>12 のキーを 5 度ずつ並べた円</td><td><a href="#/why/c04">4</a></td></tr>
+<tr><td>度数</td><td>scale degree</td><td>主音を 1 とした、スケールの音の番号</td><td><a href="#/why/c05">5</a></td></tr>
+<tr><td>階名（移動ド）</td><td>movable do</td><td>主音をドと呼ぶ呼び方</td><td><a href="#/why/c05">5</a></td></tr>
+<tr><td>導音</td><td>leading tone</td><td>スケールの 7 番目。主音へ半音で進みたがる</td><td><a href="#/why/c05">5</a></td></tr>
+<tr><td>三和音</td><td>triad</td><td>ルート・3 度・5 度の 3 音のコード</td><td><a href="#/why/c06">6</a></td></tr>
+<tr><td>ルート（根音）</td><td>root</td><td>コードの土台の音</td><td><a href="#/why/c06">6</a></td></tr>
+<tr><td>ダイアトニックコード</td><td>diatonic chords</td><td>スケールの音だけで作る 7 つのコード</td><td><a href="#/why/c07">7</a></td></tr>
+<tr><td>トニック / サブドミナント / ドミナント</td><td>tonic / subdominant / dominant</td><td>コードの 3 つの機能：安定 / 広がり / 緊張</td><td><a href="#/why/c07">7</a></td></tr>
+<tr><td>代理コード</td><td>substitute chord</td><td>同じ機能を持つ、入れ替え可能なコード</td><td><a href="#/why/c07">7</a></td></tr>
+<tr><td>終止（カデンツ）</td><td>cadence</td><td>フレーズの終わり方の型</td><td><a href="#/why/c07">7</a></td></tr>
+<tr><td>転回形</td><td>inversion</td><td>コードの音の並べ替え</td><td><a href="#/why/c08">8</a></td></tr>
+<tr><td>ボイスリーディング</td><td>voice leading</td><td>コードの各音を最小の動きでつなぐこと</td><td><a href="#/why/c08">8</a></td></tr>
+<tr><td>分数コード（オンコード）</td><td>slash chord</td><td>ベースをルート以外にしたコード（C/E）</td><td><a href="#/why/c08">8</a></td></tr>
+<tr><td>ボイシング</td><td>voicing</td><td>コードの音を、どの高さにどう配置するか</td><td><a href="#/why/c08">8</a></td></tr>
+<tr><td>セブンスコード</td><td>seventh chord</td><td>三和音に 7 度を足した 4 音のコード</td><td><a href="#/why/c09">9</a></td></tr>
+<tr><td>テンション</td><td>tension / extension</td><td>セブンスの上に積む 9・11・13 度</td><td><a href="#/why/c09">9</a></td></tr>
+<tr><td>アヴォイドノート</td><td>avoid note</td><td>コードの音の半音上にあり、伸ばすとぶつかる音</td><td><a href="#/why/c18">18</a></td></tr>
+<tr><td>強進行</td><td>strong root motion</td><td>ルートが 4 度上（5 度下）へ動く進行</td><td><a href="#/why/c10">10</a></td></tr>
+<tr><td>ツーファイブワン</td><td>ii–V–I</td><td>IIm7 – V7 – I。最も強い着地の型</td><td><a href="#/why/c10">10</a></td></tr>
+<tr><td>セカンダリードミナント</td><td>secondary dominant</td><td>I 以外のコードへ向かう V7</td><td><a href="#/why/c11">11</a></td></tr>
+<tr><td>借用和音</td><td>borrowed chord / modal interchange</td><td>同主調から借りたコード</td><td><a href="#/why/c11">11</a></td></tr>
+<tr><td>パッシングディミニッシュ</td><td>passing diminished</td><td>ベースを半音でつなぐディミニッシュ</td><td><a href="#/why/c11">11</a></td></tr>
+<tr><td>クリシェ</td><td>line cliché</td><td>コードを保ったまま 1 音だけ半音で動かす</td><td><a href="#/why/c11">11</a></td></tr>
+<tr><td>転調 / 移調</td><td>modulation / transposition</td><td>曲の途中でキーを変える / 曲全体を別のキーに移す</td><td><a href="#/why/c11">11</a></td></tr>
+<tr><td>ハーモニックリズム</td><td>harmonic rhythm</td><td>コードが変わる頻度</td><td><a href="#/why/c16">16</a></td></tr>
+<tr><td>リハーモナイズ</td><td>reharmonization</td><td>同じメロディに別のコードを付け直すこと</td><td><a href="#/why/c16">16</a></td></tr>
+<tr><td>フィルイン / オブリガート</td><td>fill-in / obbligato</td><td>メロディの切れ目に入れる合いの手</td><td><a href="#/why/c17">17</a></td></tr>
+<tr><td>ペンタトニック</td><td>pentatonic scale</td><td>5 音のスケール。メジャーは 1・2・3・5・6</td><td><a href="#/why/c18">18</a></td></tr>
+<tr><td>モチーフ</td><td>motif</td><td>メロディの最小のまとまり</td><td><a href="#/why/c19">19</a></td></tr>
+<tr><td>ターゲットノート</td><td>target note</td><td>着地点として狙うコードの音</td><td><a href="#/why/c19">19</a></td></tr>
+<tr><td>非和声音</td><td>non-chord tone</td><td>コードの音ではないメロディ音。経過音・刺繍音・倚音・掛留音・先取音</td><td><a href="#/why/c20">20</a></td></tr>
+<tr><td>順次進行 / 跳躍進行</td><td>step / leap</td><td>隣の音へ動く / 離れた音へ跳ぶ</td><td><a href="#/why/c20">20</a></td></tr>
+</tbody></table></div>
+
+<h2>参考資料</h2>
+<p>この教材を作るときに参照した資料と、さらに深く学ぶための資料です。体系立った無料の教科書を優先して挙げています。</p>
+<div class="tw"><table class="tbl"><thead><tr><th>資料</th><th>内容</th><th>この教材との対応</th></tr></thead><tbody>
+<tr><td><a href="https://soundquest.jp/" target="_blank" rel="noopener">SoundQuest</a></td><td>日本語で読める、無料の体系的な音楽理論サイト。ポピュラー音楽向け</td><td>全体。次に読む 1 冊として</td></tr>
+<tr><td><a href="https://viva.pressbooks.pub/openmusictheory/" target="_blank" rel="noopener">Open Music Theory</a></td><td>大学向けの無料の教科書（英語）。ポピュラー音楽の章もある</td><td>第 1〜2 部の厳密な定義</td></tr>
+<tr><td><a href="https://uen.pressbooks.pub/auralskills/" target="_blank" rel="noopener">Foundations of Aural Skills</a></td><td>聴音の無料教科書（英語）。耳コピの手順、ベースの聞き取り</td><td>第 13〜14 章</td></tr>
+<tr><td><a href="https://openbooks.library.baylor.edu/eartraining/" target="_blank" rel="noopener">Ear Training（Baylor University）</a></td><td>聴音の無料教材（英語）。カデンツのあとに度数を聞き取る練習</td><td>第 5・14 章</td></tr>
+<tr><td><a href="https://www.hooktheory.com/blog/i-analyzed-the-chords-of-1300-popular-songs-for-patterns-this-is-what-i-found/" target="_blank" rel="noopener">Hooktheory：1300 曲のコード分析</a></td><td>ポップスでどのコードが多く使われ、次に何が来やすいかの集計（英語）</td><td>第 7・10 章</td></tr>
+<tr><td><a href="https://www.nippon.com/ja/japan-topics/g01096/" target="_blank" rel="noopener">nippon.com：J-POP を席巻する「Just The Two of Us」コード進行を読み解く</a></td><td>丸サ進行の由来と仕組みの解説</td><td>第 10 章</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/Royal_road_progression" target="_blank" rel="noopener">Wikipedia：Royal road progression</a></td><td>王道進行（IV–V–IIIm–VIm）の説明（英語）</td><td>第 10 章</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/Secondary_chord" target="_blank" rel="noopener">Wikipedia：Secondary chord</a> ／ <a href="https://en.wikipedia.org/wiki/Borrowed_chord" target="_blank" rel="noopener">Borrowed chord</a></td><td>セカンダリードミナントと借用和音（英語）</td><td>第 11 章</td></tr>
+<tr><td><a href="https://www.sweetwater.com/insync/low-interval-limit/" target="_blank" rel="noopener">Sweetwater：Low Interval Limit</a></td><td>低い音域で音程が濁り始める限界の目安（英語）</td><td>第 8 章</td></tr>
+<tr><td><a href="https://www.ragnet.co.jp/piano-accompaniment-pattern" target="_blank" rel="noopener">RAG Music：ピアノ伴奏パターン</a></td><td>伴奏の型の実演つき紹介</td><td>第 15 章</td></tr>
+<tr><td><a href="https://www.ongakunotomo.co.jp/useful/schoolbook/pdf/kaiON1S_180_181.pdf" target="_blank" rel="noopener">音楽之友社 教科書資料（PDF）</a></td><td>非和声音（経過音・刺繍音・倚音）の譜例</td><td>第 20 章</td></tr>
+<tr><td><a href="https://sites.oxy.edu/rgrayson/Richard%20Grayson%20improvisation%20handbook.pdf" target="_blank" rel="noopener">Richard Grayson：Improvisation Handbook（PDF）</a></td><td>鍵盤の即興を、単純な形から段階的に積み上げる手引き（英語）</td><td>第 18〜19 章</td></tr>
+<tr><td><a href="https://pianowithjonny.com/piano-lessons/beginner-guide-to-improvise-piano/" target="_blank" rel="noopener">Piano With Jonny：Beginner Guide to Improvise Piano</a></td><td>2 つのコードとペンタトニックから始める即興の入門（英語）</td><td>第 18 章</td></tr>
+<tr><td><a href="https://tonedear.com/" target="_blank" rel="noopener">ToneDear</a></td><td>ブラウザで使える無料の耳トレ。種目が多い</td><td>第 14 章の次に</td></tr>
+</tbody></table></div>
+<p>耳コピの補助に使える道具：YouTube の再生速度変更（設定 → 再生速度）、パートを分けて聞けるアプリ（Moises など）、コードを自動解析するアプリ（Chord ai など）。自動解析は答え合わせ用です。</p>
+</section>
